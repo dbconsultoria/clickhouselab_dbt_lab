@@ -1,0 +1,4 @@
+# dbt packages (Hub packages installed via `dbt deps`)
+# The ClickHouse adapter itself is a pip dependency, not a dbt package:
+#   pip install dbt-clickhouse
+packages: []

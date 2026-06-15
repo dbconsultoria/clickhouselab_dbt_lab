@@ -1,0 +1,1621 @@
+[0m14:59:35.113305 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000014DEA6BF6E0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000014DEAFDBAA0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000014DEAFDB5C0>]}
+
+
+============================== 14:59:35.121652 | 51e79000-7440-4da2-bace-3c07ca06c9ca ==============================
+[0m14:59:35.121652 [info ] [MainThread]: Running with dbt=1.11.11
+[0m14:59:35.121652 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': '.', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'use_colors': 'True', 'invocation_command': 'dbt debug --profiles-dir .', 'use_experimental_parser': 'False', 'log_path': 'D:\\Github\\clickhouselab_dbt_lab\\dbt\\logs'}
+[0m14:59:35.145673 [info ] [MainThread]: dbt version: 1.11.11
+[0m14:59:35.148245 [info ] [MainThread]: python version: 3.12.10
+[0m14:59:35.148245 [info ] [MainThread]: python path: D:\Github\clickhouselab\.venv\Scripts\python.exe
+[0m14:59:35.148245 [info ] [MainThread]: os info: Windows-11-10.0.26200-SP0
+[0m14:59:35.270855 [info ] [MainThread]: Using profiles dir at .
+[0m14:59:35.270855 [info ] [MainThread]: Using profiles.yml file at .\profiles.yml
+[0m14:59:35.273703 [info ] [MainThread]: Using dbt_project.yml file at D:\Github\clickhouselab_dbt_lab\dbt\dbt_project.yml
+[0m14:59:35.274730 [info ] [MainThread]: adapter type: clickhouse
+[0m14:59:35.274730 [info ] [MainThread]: adapter version: 1.10.0
+[0m14:59:35.472218 [info ] [MainThread]: Configuration:
+[0m14:59:35.472218 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m14:59:35.472218 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m14:59:35.472218 [info ] [MainThread]: Required dependencies:
+[0m14:59:35.472218 [debug] [MainThread]: Executing "git --help"
+[0m14:59:35.547791 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]\n           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]\n           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone      Clone a repository into a new directory\n   init       Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add        Add file contents to the index\n   mv         Move or rename a file, a directory, or a symlink\n   restore    Restore working tree files\n   rm         Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect     Use binary search to find the commit that introduced a bug\n   diff       Show changes between commits, commit and working tree, etc\n   grep       Print lines matching a pattern\n   log        Show commit logs\n   show       Show various types of objects\n   status     Show the working tree status\n\ngrow, mark and tweak your common history\n   backfill   Download missing objects in a partial clone\n   branch     List, create, or delete branches\n   commit     Record changes to the repository\n   merge      Join two or more development histories together\n   rebase     Reapply commits on top of another base tip\n   reset      Reset current HEAD to the specified state\n   switch     Switch branches\n   tag        Create, list, delete or verify tags\n\ncollaborate (see also: git help workflows)\n   fetch      Download objects and refs from another repository\n   pull       Fetch from and integrate with another repository or a local branch\n   push       Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m14:59:35.547791 [debug] [MainThread]: STDERR: "b''"
+[0m14:59:35.547791 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m14:59:35.547791 [info ] [MainThread]: Connection:
+[0m14:59:35.547791 [info ] [MainThread]:   driver: http
+[0m14:59:35.547791 [info ] [MainThread]:   host: localhost
+[0m14:59:35.547791 [info ] [MainThread]:   port: 8123
+[0m14:59:35.553266 [info ] [MainThread]:   user: default
+[0m14:59:35.554290 [info ] [MainThread]:   schema: nyc_taxi_dbt
+[0m14:59:35.554290 [info ] [MainThread]:   retries: 1
+[0m14:59:35.554290 [info ] [MainThread]:   cluster: None
+[0m14:59:35.554290 [info ] [MainThread]:   database_engine: None
+[0m14:59:35.557008 [info ] [MainThread]:   cluster_mode: False
+[0m14:59:35.557008 [info ] [MainThread]:   secure: False
+[0m14:59:35.557008 [info ] [MainThread]:   verify: False
+[0m14:59:35.558758 [info ] [MainThread]:   client_cert: None
+[0m14:59:35.558758 [info ] [MainThread]:   client_cert_key: None
+[0m14:59:35.558758 [info ] [MainThread]:   connect_timeout: 10
+[0m14:59:35.558758 [info ] [MainThread]:   send_receive_timeout: 300
+[0m14:59:35.560921 [info ] [MainThread]:   sync_request_timeout: 5
+[0m14:59:35.560921 [info ] [MainThread]:   compress_block_size: 1048576
+[0m14:59:35.560921 [info ] [MainThread]:   compression: 
+[0m14:59:35.560921 [info ] [MainThread]:   check_exchange: True
+[0m14:59:35.562931 [info ] [MainThread]:   custom_settings: None
+[0m14:59:35.562931 [info ] [MainThread]:   use_lw_deletes: False
+[0m14:59:35.564442 [info ] [MainThread]:   allow_automatic_deduplication: False
+[0m14:59:35.564442 [info ] [MainThread]:   tcp_keepalive: False
+[0m14:59:35.564442 [info ] [MainThread]: Registered adapter: clickhouse=1.10.0
+[0m14:59:36.015334 [debug] [MainThread]: Acquiring new clickhouse connection 'debug'
+[0m14:59:36.015334 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m14:59:36.751573 [debug] [MainThread]: dbt_clickhouse adapter: On debug: select 1 as id...
+[0m14:59:36.802358 [debug] [MainThread]: dbt_clickhouse adapter: SQL status: OK in 0.05 seconds
+[0m14:59:36.958978 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m14:59:36.961026 [info ] [MainThread]: [32mAll checks passed![0m
+[0m14:59:36.963347 [debug] [MainThread]: Command `dbt debug` succeeded at 14:59:36.962554 after 2.07 seconds
+[0m14:59:36.963347 [debug] [MainThread]: Connection 'debug' was left open.
+[0m14:59:36.963347 [debug] [MainThread]: On debug: Close
+[0m14:59:36.966916 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000014DEB685100>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000014DED3AF800>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000014DED36C650>]}
+[0m14:59:36.966916 [debug] [MainThread]: Flushing usage events
+[0m14:59:37.987093 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m15:00:16.811223 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CF093371A0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CF088B5880>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CF09896DE0>]}
+
+
+============================== 15:00:16.818616 | 697551b1-594c-43cf-91aa-0c79d085a5a2 ==============================
+[0m15:00:16.818616 [info ] [MainThread]: Running with dbt=1.11.11
+[0m15:00:16.818616 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': '.', 'invocation_command': 'dbt run --profiles-dir .', 'use_colors': 'True', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'log_path': 'D:\\Github\\clickhouselab_dbt_lab\\dbt\\logs'}
+[0m15:00:17.173436 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '697551b1-594c-43cf-91aa-0c79d085a5a2', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CF0ADAD2E0>]}
+[0m15:00:17.307880 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '697551b1-594c-43cf-91aa-0c79d085a5a2', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CF08F26660>]}
+[0m15:00:17.307880 [info ] [MainThread]: Registered adapter: clickhouse=1.10.0
+[0m15:00:17.727797 [debug] [MainThread]: checksum: 30a8cc8fdcbf66701b0944d4ccce3fa46dd04b61e5df68b9f16d57b2e0e3f0be, vars: {}, profile: , target: , version: 1.11.11
+[0m15:00:17.730044 [info ] [MainThread]: Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m15:00:17.730044 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': '697551b1-594c-43cf-91aa-0c79d085a5a2', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CF0B0798E0>]}
+[0m15:00:20.767422 [warn ] [MainThread]: [[33mWARNING[0m][MissingArgumentsPropertyInGenericTestDeprecation]: Deprecated
+functionality
+Found top-level arguments to test `accepted_values` defined on 'stg_trips' in
+package 'nyc_taxi' (models\schema.yml). Arguments to generic tests should be
+nested under the `arguments` property.
+[0m15:00:20.769431 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'deprecation', 'label': '697551b1-594c-43cf-91aa-0c79d085a5a2', 'property_': 'warn', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CF0B119F70>]}
+[0m15:00:21.239956 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '697551b1-594c-43cf-91aa-0c79d085a5a2', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CF0B808200>]}
+[0m15:00:21.418385 [debug] [MainThread]: Wrote artifact WritableManifest to D:\Github\clickhouselab_dbt_lab\dbt\target\manifest.json
+[0m15:00:21.427423 [debug] [MainThread]: Wrote artifact SemanticManifest to D:\Github\clickhouselab_dbt_lab\dbt\target\semantic_manifest.json
+[0m15:00:21.458394 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '697551b1-594c-43cf-91aa-0c79d085a5a2', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CF0B896930>]}
+[0m15:00:21.459459 [info ] [MainThread]: Found 5 models, 7 data tests, 1 source, 523 macros
+[0m15:00:21.459459 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '697551b1-594c-43cf-91aa-0c79d085a5a2', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CF0B879400>]}
+[0m15:00:21.462493 [info ] [MainThread]: 
+[0m15:00:21.462493 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m15:00:21.464978 [info ] [MainThread]: 
+[0m15:00:21.466198 [debug] [MainThread]: Acquiring new clickhouse connection 'master'
+[0m15:00:21.475907 [debug] [ThreadPool]: Acquiring new clickhouse connection 'list_'
+[0m15:00:21.489171 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m15:00:22.056420 [debug] [ThreadPool]: dbt_clickhouse adapter: On list_: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "nyc_taxi", "target_name": "dev", "connection_name": "list_"} */
+
+    select name from system.databases
+  ...
+[0m15:00:22.100350 [debug] [ThreadPool]: dbt_clickhouse adapter: SQL status: OK in 0.04 seconds
+[0m15:00:22.252418 [debug] [ThreadPool]: Acquiring new clickhouse connection 'list__nyc_taxi_dbt'
+[0m15:00:22.263908 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m15:00:22.807867 [debug] [ThreadPool]: dbt_clickhouse adapter: On list__nyc_taxi_dbt: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "nyc_taxi", "target_name": "dev", "connection_name": "list__nyc_taxi_dbt"} */
+with mv_sources as (
+      -- Find all MVs and their target tables (database and name of the MV, plus the SELECT SQL)
+      select
+        name as mv_name,
+        database as mv_database,
+        any(as_select) as mv_sql,
+        any(replaceRegexpOne(create_table_query, '.*TO\\s+`?([^`\\s(]+)`?\\.`?([^`\\s(]+)`?.*', '\\1.\\2')) as target_fqn
+      
+      from system.tables
+      
+      where engine = 'MaterializedView'
+        and create_table_query like '%TO %'
+      group by mv_name, mv_database
+    )
+    select
+      t.name as name,
+      t.database as schema,
+      multiIf(
+        t.engine = 'MaterializedView', 'materialized_view',
+        t.engine = 'View', 'view',
+        t.engine = 'Dictionary', 'dictionary',
+        'table'
+      ) as type,
+      db.engine as db_engine,
+      groupArrayIf(
+        map('schema', mv_sources.mv_database, 'name', mv_sources.mv_name, 'sql', mv_sources.mv_sql),
+        mv_sources.mv_name != ''
+      ) as mvs_pointing_to_it,0 as is_on_cluster
+        from system.tables as t
+      
+        join system.databases as db on t.database = db.name
+        left join mv_sources on mv_sources.target_fqn = concat(t.database, '.', t.name)
+      where schema = 'nyc_taxi_dbt'
+      group by name, schema, type, db_engine
+
+  ...
+[0m15:00:22.886923 [debug] [ThreadPool]: dbt_clickhouse adapter: SQL status: OK in 0.08 seconds
+[0m15:00:22.890484 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '697551b1-594c-43cf-91aa-0c79d085a5a2', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CF0B878260>]}
+[0m15:00:22.899094 [debug] [Thread-1 (]: Began running node model.nyc_taxi.stg_trips
+[0m15:00:22.899094 [info ] [Thread-1 (]: 1 of 5 START sql view model `nyc_taxi_dbt`.`stg_trips` ......................... [RUN]
+[0m15:00:22.899094 [debug] [Thread-1 (]: Acquiring new clickhouse connection 'model.nyc_taxi.stg_trips'
+[0m15:00:22.899094 [debug] [Thread-1 (]: Began compiling node model.nyc_taxi.stg_trips
+[0m15:00:22.913596 [debug] [Thread-1 (]: Writing injected SQL for node "model.nyc_taxi.stg_trips"
+[0m15:00:22.916507 [debug] [Thread-1 (]: Began executing node model.nyc_taxi.stg_trips
+[0m15:00:22.936227 [debug] [Thread-1 (]: Creating new relation stg_trips
+[0m15:00:22.959165 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m15:00:23.484879 [debug] [Thread-1 (]: Writing runtime sql for node "model.nyc_taxi.stg_trips"
+[0m15:00:23.487629 [debug] [Thread-1 (]: dbt_clickhouse adapter: On model.nyc_taxi.stg_trips: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "nyc_taxi", "target_name": "dev", "node_id": "model.nyc_taxi.stg_trips"} */
+
+
+  create or replace view `nyc_taxi_dbt`.`stg_trips` 
+  
+    
+  
+  
+    
+    
+  as (
+    select
+    trip_id,
+    pickup_datetime,
+    dropoff_datetime,
+    pickup_longitude,
+    pickup_latitude,
+    dropoff_longitude,
+    dropoff_latitude,
+    passenger_count,
+    trip_distance,
+    fare_amount,
+    tip_amount,
+    total_amount,
+    payment_type,
+    pickup_ntaname,
+    dropoff_ntaname
+from `nyc_taxi`.`trips`
+    
+  )
+      
+      
+                    -- end_of_sql
+                    
+                    ...
+[0m15:00:23.545556 [debug] [Thread-1 (]: dbt_clickhouse adapter: SQL status: OK in 0.06 seconds
+[0m15:00:23.599608 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '697551b1-594c-43cf-91aa-0c79d085a5a2', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CF08EF9B50>]}
+[0m15:00:23.601250 [info ] [Thread-1 (]: 1 of 5 OK created sql view model `nyc_taxi_dbt`.`stg_trips` .................... [[32mOK[0m in 0.70s]
+[0m15:00:23.603805 [debug] [Thread-1 (]: Finished running node model.nyc_taxi.stg_trips
+[0m15:00:23.604335 [debug] [Thread-1 (]: Began running node model.nyc_taxi.int_trips_enriched
+[0m15:00:23.606864 [info ] [Thread-1 (]: 2 of 5 START sql view model `nyc_taxi_dbt`.`int_trips_enriched` ................ [RUN]
+[0m15:00:23.607894 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.nyc_taxi.stg_trips, now model.nyc_taxi.int_trips_enriched)
+[0m15:00:23.607894 [debug] [Thread-1 (]: Began compiling node model.nyc_taxi.int_trips_enriched
+[0m15:00:23.617549 [debug] [Thread-1 (]: Writing injected SQL for node "model.nyc_taxi.int_trips_enriched"
+[0m15:00:23.619572 [debug] [Thread-1 (]: Began executing node model.nyc_taxi.int_trips_enriched
+[0m15:00:23.626070 [debug] [Thread-1 (]: Creating new relation int_trips_enriched
+[0m15:00:23.627787 [debug] [Thread-1 (]: Writing runtime sql for node "model.nyc_taxi.int_trips_enriched"
+[0m15:00:23.632565 [debug] [Thread-1 (]: dbt_clickhouse adapter: On model.nyc_taxi.int_trips_enriched: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "nyc_taxi", "target_name": "dev", "node_id": "model.nyc_taxi.int_trips_enriched"} */
+
+
+  create or replace view `nyc_taxi_dbt`.`int_trips_enriched` 
+  
+    
+  
+  
+    
+    
+  as (
+    select
+    trip_id,
+    pickup_datetime,
+    dropoff_datetime,
+    pickup_longitude,
+    pickup_latitude,
+    dropoff_longitude,
+    dropoff_latitude,
+    passenger_count,
+    trip_distance,
+    fare_amount,
+    tip_amount,
+    total_amount,
+    payment_type,
+    pickup_ntaname,
+    dropoff_ntaname,
+
+    dateDiff('minute', pickup_datetime, dropoff_datetime)           as duration_minutes,
+
+    if(
+        dateDiff('minute', pickup_datetime, dropoff_datetime) > 0,
+        trip_distance / (dateDiff('minute', pickup_datetime, dropoff_datetime) / 60.0),
+        toFloat32(0)
+    )                                                               as speed_mph,
+
+    if(fare_amount > 0, tip_amount / fare_amount * 100.0, toFloat32(0))
+                                                                    as tip_pct,
+
+    multiIf(
+        toHour(pickup_datetime) >= 6  and toHour(pickup_datetime) < 12, 'morning',
+        toHour(pickup_datetime) >= 12 and toHour(pickup_datetime) < 17, 'afternoon',
+        toHour(pickup_datetime) >= 17 and toHour(pickup_datetime) < 21, 'evening',
+        'night'
+    )                                                               as time_of_day
+
+from `nyc_taxi_dbt`.`stg_trips`
+    
+  )
+      
+      
+                    -- end_of_sql
+                    
+                    ...
+[0m15:00:23.701909 [debug] [Thread-1 (]: dbt_clickhouse adapter: SQL status: OK in 0.07 seconds
+[0m15:00:23.706992 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '697551b1-594c-43cf-91aa-0c79d085a5a2', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CF0B50F230>]}
+[0m15:00:23.709060 [info ] [Thread-1 (]: 2 of 5 OK created sql view model `nyc_taxi_dbt`.`int_trips_enriched` ........... [[32mOK[0m in 0.10s]
+[0m15:00:23.710569 [debug] [Thread-1 (]: Finished running node model.nyc_taxi.int_trips_enriched
+[0m15:00:23.713417 [debug] [Thread-1 (]: Began running node model.nyc_taxi.fct_trips
+[0m15:00:23.714945 [info ] [Thread-1 (]: 3 of 5 START sql table model `nyc_taxi_dbt`.`fct_trips` ........................ [RUN]
+[0m15:00:23.715977 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.nyc_taxi.int_trips_enriched, now model.nyc_taxi.fct_trips)
+[0m15:00:23.717005 [debug] [Thread-1 (]: Began compiling node model.nyc_taxi.fct_trips
+[0m15:00:23.724816 [debug] [Thread-1 (]: Writing injected SQL for node "model.nyc_taxi.fct_trips"
+[0m15:00:23.727357 [debug] [Thread-1 (]: Began executing node model.nyc_taxi.fct_trips
+[0m15:00:23.829861 [debug] [Thread-1 (]: Creating new relation fct_trips
+[0m15:00:23.931753 [debug] [Thread-1 (]: dbt_clickhouse adapter: On model.nyc_taxi.fct_trips: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "nyc_taxi", "target_name": "dev", "node_id": "model.nyc_taxi.fct_trips"} */
+
+            
+
+    
+        create table `nyc_taxi_dbt`.`fct_trips`
+        
+  
+        
+  engine = MergeTree()
+        
+      order by (tuple())
+        
+        
+        
+        
+                    -- end_of_sql
+                    SETTINGS replicated_deduplication_window='0'
+
+                    
+            empty
+          as (
+            
+
+select
+    trip_id,
+    pickup_datetime,
+    dropoff_datetime,
+    pickup_longitude,
+    pickup_latitude,
+    dropoff_longitude,
+    dropoff_latitude,
+    passenger_count,
+    trip_distance,
+    fare_amount,
+    tip_amount,
+    total_amount,
+    payment_type,
+    pickup_ntaname,
+    dropoff_ntaname,
+    duration_minutes,
+    speed_mph,
+    tip_pct,
+    time_of_day
+from `nyc_taxi_dbt`.`int_trips_enriched`
+          )
+        
+        ...
+[0m15:00:24.031659 [debug] [Thread-1 (]: dbt_clickhouse adapter: SQL status: OK in 0.10 seconds
+[0m15:00:24.087182 [debug] [Thread-1 (]: dbt_clickhouse adapter: On model.nyc_taxi.fct_trips: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "nyc_taxi", "target_name": "dev", "node_id": "model.nyc_taxi.fct_trips"} */
+
+    select name, type from system.columns where table = 'fct_trips'
+    
+      
+        and database = 'nyc_taxi_dbt'
+      
+    
+    order by position
+  ...
+[0m15:00:24.095874 [debug] [Thread-1 (]: dbt_clickhouse adapter: SQL status: OK in 0.01 seconds
+[0m15:00:24.104101 [debug] [Thread-1 (]: Writing runtime sql for node "model.nyc_taxi.fct_trips"
+[0m15:00:24.106423 [debug] [Thread-1 (]: dbt_clickhouse adapter: On model.nyc_taxi.fct_trips: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "nyc_taxi", "target_name": "dev", "node_id": "model.nyc_taxi.fct_trips"} */
+
+  
+    
+    
+    
+        
+         
+
+
+        
+  
+
+  insert into `nyc_taxi_dbt`.`fct_trips`
+        ("trip_id", "pickup_datetime", "dropoff_datetime", "pickup_longitude", "pickup_latitude", "dropoff_longitude", "dropoff_latitude", "passenger_count", "trip_distance", "fare_amount", "tip_amount", "total_amount", "payment_type", "pickup_ntaname", "dropoff_ntaname", "duration_minutes", "speed_mph", "tip_pct", "time_of_day")
+
+select
+    trip_id,
+    pickup_datetime,
+    dropoff_datetime,
+    pickup_longitude,
+    pickup_latitude,
+    dropoff_longitude,
+    dropoff_latitude,
+    passenger_count,
+    trip_distance,
+    fare_amount,
+    tip_amount,
+    total_amount,
+    payment_type,
+    pickup_ntaname,
+    dropoff_ntaname,
+    duration_minutes,
+    speed_mph,
+    tip_pct,
+    time_of_day
+from `nyc_taxi_dbt`.`int_trips_enriched`
+  ...
+[0m15:00:24.899405 [debug] [Thread-1 (]: dbt_clickhouse adapter: SQL status: OK in 0.79 seconds
+[0m15:00:24.901518 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '697551b1-594c-43cf-91aa-0c79d085a5a2', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CF0B5F6BD0>]}
+[0m15:00:24.901518 [info ] [Thread-1 (]: 3 of 5 OK created sql table model `nyc_taxi_dbt`.`fct_trips` ................... [[32mOK[0m in 1.19s]
+[0m15:00:24.901518 [debug] [Thread-1 (]: Finished running node model.nyc_taxi.fct_trips
+[0m15:00:24.906907 [debug] [Thread-1 (]: Began running node model.nyc_taxi.agg_hourly_demand
+[0m15:00:24.906907 [info ] [Thread-1 (]: 4 of 5 START sql materialized_view model `nyc_taxi_dbt`.`agg_hourly_demand` .... [RUN]
+[0m15:00:24.906907 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.nyc_taxi.fct_trips, now model.nyc_taxi.agg_hourly_demand)
+[0m15:00:24.906907 [debug] [Thread-1 (]: Began compiling node model.nyc_taxi.agg_hourly_demand
+[0m15:00:24.914756 [debug] [Thread-1 (]: Writing injected SQL for node "model.nyc_taxi.agg_hourly_demand"
+[0m15:00:24.914756 [debug] [Thread-1 (]: Began executing node model.nyc_taxi.agg_hourly_demand
+[0m15:00:24.983386 [debug] [Thread-1 (]: Creating new materialized view agg_hourly_demand
+[0m15:00:24.997349 [debug] [Thread-1 (]: dbt_clickhouse adapter: On model.nyc_taxi.agg_hourly_demand: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "nyc_taxi", "target_name": "dev", "node_id": "model.nyc_taxi.agg_hourly_demand"} */
+
+            
+
+    
+        create table `nyc_taxi_dbt`.`agg_hourly_demand`
+        
+  
+        
+  engine = MergeTree()
+        
+      order by (tuple())
+        
+        
+        
+        
+                    -- end_of_sql
+                    SETTINGS replicated_deduplication_window='0'
+
+                    
+            empty
+          as (
+            
+
+select
+    toHour(pickup_datetime)  as hour_of_day,
+    count()                  as trip_count,
+    avg(fare_amount)         as avg_fare
+from `nyc_taxi_dbt`.`fct_trips`
+group by hour_of_day
+order by hour_of_day
+          )
+        
+        ...
+[0m15:00:25.015654 [debug] [Thread-1 (]: dbt_clickhouse adapter: SQL status: OK in 0.02 seconds
+[0m15:00:25.022338 [debug] [Thread-1 (]: dbt_clickhouse adapter: On model.nyc_taxi.agg_hourly_demand: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "nyc_taxi", "target_name": "dev", "node_id": "model.nyc_taxi.agg_hourly_demand"} */
+
+    select name, type from system.columns where table = 'agg_hourly_demand'
+    
+      
+        and database = 'nyc_taxi_dbt'
+      
+    
+    order by position
+  ...
+[0m15:00:25.069212 [debug] [Thread-1 (]: dbt_clickhouse adapter: SQL status: OK in 0.05 seconds
+[0m15:00:25.073230 [debug] [Thread-1 (]: Writing runtime sql for node "model.nyc_taxi.agg_hourly_demand"
+[0m15:00:25.073230 [debug] [Thread-1 (]: dbt_clickhouse adapter: On model.nyc_taxi.agg_hourly_demand: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "nyc_taxi", "target_name": "dev", "node_id": "model.nyc_taxi.agg_hourly_demand"} */
+
+    
+    
+  
+    
+    
+    
+        
+         
+
+
+        
+  
+
+  insert into `nyc_taxi_dbt`.`agg_hourly_demand`
+        ("hour_of_day", "trip_count", "avg_fare")
+
+select
+    toHour(pickup_datetime)  as hour_of_day,
+    count()                  as trip_count,
+    avg(fare_amount)         as avg_fare
+from `nyc_taxi_dbt`.`fct_trips`
+group by hour_of_day
+order by hour_of_day
+  
+  
+  ...
+[0m15:00:25.136214 [debug] [Thread-1 (]: dbt_clickhouse adapter: SQL status: OK in 0.06 seconds
+[0m15:00:25.143956 [debug] [Thread-1 (]: dbt_clickhouse adapter: On model.nyc_taxi.agg_hourly_demand: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "nyc_taxi", "target_name": "dev", "node_id": "model.nyc_taxi.agg_hourly_demand"} */
+create materialized view if not exists `nyc_taxi_dbt`.`agg_hourly_demand_mv` 
+  
+    
+    to `nyc_taxi_dbt`.`agg_hourly_demand`
+    as 
+
+select
+    toHour(pickup_datetime)  as hour_of_day,
+    count()                  as trip_count,
+    avg(fare_amount)         as avg_fare
+from `nyc_taxi_dbt`.`fct_trips`
+group by hour_of_day
+order by hour_of_day
+  ...
+[0m15:00:25.198898 [debug] [Thread-1 (]: dbt_clickhouse adapter: SQL status: OK in 0.05 seconds
+[0m15:00:25.203851 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '697551b1-594c-43cf-91aa-0c79d085a5a2', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CF0B587C80>]}
+[0m15:00:25.203851 [info ] [Thread-1 (]: 4 of 5 OK created sql materialized_view model `nyc_taxi_dbt`.`agg_hourly_demand`  [[32mOK[0m in 0.30s]
+[0m15:00:25.205939 [debug] [Thread-1 (]: Finished running node model.nyc_taxi.agg_hourly_demand
+[0m15:00:25.205939 [debug] [Thread-1 (]: Began running node model.nyc_taxi.dim_payment_type
+[0m15:00:25.208151 [info ] [Thread-1 (]: 5 of 5 START sql view model `nyc_taxi_dbt`.`dim_payment_type` .................. [RUN]
+[0m15:00:25.209179 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.nyc_taxi.agg_hourly_demand, now model.nyc_taxi.dim_payment_type)
+[0m15:00:25.209686 [debug] [Thread-1 (]: Began compiling node model.nyc_taxi.dim_payment_type
+[0m15:00:25.215326 [debug] [Thread-1 (]: Writing injected SQL for node "model.nyc_taxi.dim_payment_type"
+[0m15:00:25.216341 [debug] [Thread-1 (]: Began executing node model.nyc_taxi.dim_payment_type
+[0m15:00:25.221389 [debug] [Thread-1 (]: Creating new relation dim_payment_type
+[0m15:00:25.224063 [debug] [Thread-1 (]: Writing runtime sql for node "model.nyc_taxi.dim_payment_type"
+[0m15:00:25.226406 [debug] [Thread-1 (]: dbt_clickhouse adapter: On model.nyc_taxi.dim_payment_type: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "nyc_taxi", "target_name": "dev", "node_id": "model.nyc_taxi.dim_payment_type"} */
+
+
+  create or replace view `nyc_taxi_dbt`.`dim_payment_type` 
+  
+    
+  
+  
+    
+    
+  as (
+    select
+    payment_type,
+    count()           as total_trips,
+    avg(fare_amount)  as avg_fare,
+    avg(tip_amount)   as avg_tip
+from `nyc_taxi_dbt`.`fct_trips`
+group by payment_type
+order by total_trips desc
+    
+  )
+      
+      
+                    -- end_of_sql
+                    
+                    ...
+[0m15:00:25.280888 [debug] [Thread-1 (]: dbt_clickhouse adapter: SQL status: OK in 0.05 seconds
+[0m15:00:25.284956 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': '697551b1-594c-43cf-91aa-0c79d085a5a2', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CF0B11BEF0>]}
+[0m15:00:25.284956 [info ] [Thread-1 (]: 5 of 5 OK created sql view model `nyc_taxi_dbt`.`dim_payment_type` ............. [[32mOK[0m in 0.08s]
+[0m15:00:25.288178 [debug] [Thread-1 (]: Finished running node model.nyc_taxi.dim_payment_type
+[0m15:00:25.288178 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m15:00:25.288178 [debug] [MainThread]: Connection 'list_' was left open.
+[0m15:00:25.288178 [debug] [MainThread]: On list_: Close
+[0m15:00:25.288178 [debug] [MainThread]: Connection 'list__nyc_taxi_dbt' was left open.
+[0m15:00:25.288178 [debug] [MainThread]: On list__nyc_taxi_dbt: Close
+[0m15:00:25.288178 [debug] [MainThread]: Connection 'model.nyc_taxi.dim_payment_type' was left open.
+[0m15:00:25.288178 [debug] [MainThread]: On model.nyc_taxi.dim_payment_type: Close
+[0m15:00:25.295074 [info ] [MainThread]: 
+[0m15:00:25.295074 [info ] [MainThread]: Finished running 1 materialized view model, 1 table model, 3 view models in 0 hours 0 minutes and 3.83 seconds (3.83s).
+[0m15:00:25.298700 [debug] [MainThread]: Command end result
+[0m15:00:25.395842 [debug] [MainThread]: Wrote artifact WritableManifest to D:\Github\clickhouselab_dbt_lab\dbt\target\manifest.json
+[0m15:00:25.405085 [debug] [MainThread]: Wrote artifact SemanticManifest to D:\Github\clickhouselab_dbt_lab\dbt\target\semantic_manifest.json
+[0m15:00:25.422384 [debug] [MainThread]: Wrote artifact RunExecutionResult to D:\Github\clickhouselab_dbt_lab\dbt\target\run_results.json
+[0m15:00:25.423394 [info ] [MainThread]: 
+[0m15:00:25.423919 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m15:00:25.425929 [info ] [MainThread]: 
+[0m15:00:25.425929 [info ] [MainThread]: Done. PASS=5 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=5
+[0m15:00:25.428447 [warn ] [MainThread]: [[33mWARNING[0m][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- MissingArgumentsPropertyInGenericTestDeprecation: 3 occurrences
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.
+[0m15:00:25.430276 [debug] [MainThread]: Command `dbt run` succeeded at 15:00:25.430276 after 8.83 seconds
+[0m15:00:25.430276 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CF095AD580>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CF095AF890>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001CF095AFBF0>]}
+[0m15:00:25.430276 [debug] [MainThread]: Flushing usage events
+[0m15:00:26.787667 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m15:02:14.431225 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D698DA6C60>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D6992BDE20>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D695A9CA10>]}
+
+
+============================== 15:02:14.435538 | 95007dce-21ff-4408-bc31-638e76356d64 ==============================
+[0m15:02:14.435538 [info ] [MainThread]: Running with dbt=1.11.11
+[0m15:02:14.439329 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': '.', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'use_colors': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt test --profiles-dir .', 'use_experimental_parser': 'False', 'log_path': 'D:\\Github\\clickhouselab_dbt_lab\\dbt\\logs'}
+[0m15:02:14.807195 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '95007dce-21ff-4408-bc31-638e76356d64', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D6991AA1E0>]}
+[0m15:02:14.944846 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '95007dce-21ff-4408-bc31-638e76356d64', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D69AC0D310>]}
+[0m15:02:14.946362 [info ] [MainThread]: Registered adapter: clickhouse=1.10.0
+[0m15:02:15.392976 [debug] [MainThread]: checksum: 30a8cc8fdcbf66701b0944d4ccce3fa46dd04b61e5df68b9f16d57b2e0e3f0be, vars: {}, profile: , target: , version: 1.11.11
+[0m15:02:15.696359 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 1 files changed.
+[0m15:02:15.700154 [debug] [MainThread]: Partial parsing: updated file: nyc_taxi://models\schema.yml
+[0m15:02:16.795980 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '95007dce-21ff-4408-bc31-638e76356d64', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D69B48FF80>]}
+[0m15:02:16.972170 [debug] [MainThread]: Wrote artifact WritableManifest to D:\Github\clickhouselab_dbt_lab\dbt\target\manifest.json
+[0m15:02:16.977604 [debug] [MainThread]: Wrote artifact SemanticManifest to D:\Github\clickhouselab_dbt_lab\dbt\target\semantic_manifest.json
+[0m15:02:17.017637 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '95007dce-21ff-4408-bc31-638e76356d64', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D69B4B9010>]}
+[0m15:02:17.019652 [info ] [MainThread]: Found 5 models, 7 data tests, 1 source, 523 macros
+[0m15:02:17.019652 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '95007dce-21ff-4408-bc31-638e76356d64', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D69B40D400>]}
+[0m15:02:17.022674 [info ] [MainThread]: 
+[0m15:02:17.022674 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m15:02:17.022674 [info ] [MainThread]: 
+[0m15:02:17.022674 [debug] [MainThread]: Acquiring new clickhouse connection 'master'
+[0m15:02:17.035935 [debug] [ThreadPool]: Acquiring new clickhouse connection 'list__nyc_taxi_dbt'
+[0m15:02:17.058705 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m15:02:17.614832 [debug] [ThreadPool]: dbt_clickhouse adapter: On list__nyc_taxi_dbt: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "nyc_taxi", "target_name": "dev", "connection_name": "list__nyc_taxi_dbt"} */
+with mv_sources as (
+      -- Find all MVs and their target tables (database and name of the MV, plus the SELECT SQL)
+      select
+        name as mv_name,
+        database as mv_database,
+        any(as_select) as mv_sql,
+        any(replaceRegexpOne(create_table_query, '.*TO\\s+`?([^`\\s(]+)`?\\.`?([^`\\s(]+)`?.*', '\\1.\\2')) as target_fqn
+      
+      from system.tables
+      
+      where engine = 'MaterializedView'
+        and create_table_query like '%TO %'
+      group by mv_name, mv_database
+    )
+    select
+      t.name as name,
+      t.database as schema,
+      multiIf(
+        t.engine = 'MaterializedView', 'materialized_view',
+        t.engine = 'View', 'view',
+        t.engine = 'Dictionary', 'dictionary',
+        'table'
+      ) as type,
+      db.engine as db_engine,
+      groupArrayIf(
+        map('schema', mv_sources.mv_database, 'name', mv_sources.mv_name, 'sql', mv_sources.mv_sql),
+        mv_sources.mv_name != ''
+      ) as mvs_pointing_to_it,0 as is_on_cluster
+        from system.tables as t
+      
+        join system.databases as db on t.database = db.name
+        left join mv_sources on mv_sources.target_fqn = concat(t.database, '.', t.name)
+      where schema = 'nyc_taxi_dbt'
+      group by name, schema, type, db_engine
+
+  ...
+[0m15:02:17.684613 [debug] [ThreadPool]: dbt_clickhouse adapter: SQL status: OK in 0.07 seconds
+[0m15:02:17.792935 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '95007dce-21ff-4408-bc31-638e76356d64', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D696693C50>]}
+[0m15:02:17.798207 [debug] [Thread-1 (]: Began running node test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CRD__CSH__UNK__NOC__DIS.dc1a889e01
+[0m15:02:17.799721 [info ] [Thread-1 (]: 1 of 7 START test accepted_values_dim_payment_type_payment_type__CRD__CSH__UNK__NOC__DIS  [RUN]
+[0m15:02:17.799721 [debug] [Thread-1 (]: Acquiring new clickhouse connection 'test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CRD__CSH__UNK__NOC__DIS.dc1a889e01'
+[0m15:02:17.801712 [debug] [Thread-1 (]: Began compiling node test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CRD__CSH__UNK__NOC__DIS.dc1a889e01
+[0m15:02:17.819176 [debug] [Thread-1 (]: Writing injected SQL for node "test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CRD__CSH__UNK__NOC__DIS.dc1a889e01"
+[0m15:02:17.821532 [debug] [Thread-1 (]: Began executing node test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CRD__CSH__UNK__NOC__DIS.dc1a889e01
+[0m15:02:17.855669 [debug] [Thread-1 (]: Writing runtime sql for node "test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CRD__CSH__UNK__NOC__DIS.dc1a889e01"
+[0m15:02:17.857383 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m15:02:18.390400 [debug] [Thread-1 (]: dbt_clickhouse adapter: On test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CRD__CSH__UNK__NOC__DIS.dc1a889e01: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "nyc_taxi", "target_name": "dev", "node_id": "test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CRD__CSH__UNK__NOC__DIS.dc1a889e01"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with all_values as (
+
+    select
+        payment_type as value_field,
+        count(*) as n_records
+
+    from `nyc_taxi_dbt`.`dim_payment_type`
+    group by payment_type
+
+)
+
+select *
+from all_values
+where value_field not in (
+    'CRD','CSH','UNK','NOC','DIS'
+)
+
+
+
+  
+  
+    ) dbt_internal_test...
+[0m15:02:18.454477 [debug] [Thread-1 (]: dbt_clickhouse adapter: SQL status: OK in 0.06 seconds
+[0m15:02:18.459928 [error] [Thread-1 (]: 1 of 7 FAIL 1 accepted_values_dim_payment_type_payment_type__CRD__CSH__UNK__NOC__DIS  [[31mFAIL 1[0m in 0.66s]
+[0m15:02:18.459928 [debug] [Thread-1 (]: Finished running node test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CRD__CSH__UNK__NOC__DIS.dc1a889e01
+[0m15:02:18.459928 [debug] [Thread-1 (]: Began running node test.nyc_taxi.accepted_values_fct_trips_payment_type__CRD__CSH__UNK__NOC__DIS.3c850de1ae
+[0m15:02:18.459928 [info ] [Thread-1 (]: 2 of 7 START test accepted_values_fct_trips_payment_type__CRD__CSH__UNK__NOC__DIS  [RUN]
+[0m15:02:18.465908 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CRD__CSH__UNK__NOC__DIS.dc1a889e01, now test.nyc_taxi.accepted_values_fct_trips_payment_type__CRD__CSH__UNK__NOC__DIS.3c850de1ae)
+[0m15:02:18.467632 [debug] [Thread-1 (]: Began compiling node test.nyc_taxi.accepted_values_fct_trips_payment_type__CRD__CSH__UNK__NOC__DIS.3c850de1ae
+[0m15:02:18.476134 [debug] [Thread-1 (]: Writing injected SQL for node "test.nyc_taxi.accepted_values_fct_trips_payment_type__CRD__CSH__UNK__NOC__DIS.3c850de1ae"
+[0m15:02:18.478158 [debug] [Thread-1 (]: Began executing node test.nyc_taxi.accepted_values_fct_trips_payment_type__CRD__CSH__UNK__NOC__DIS.3c850de1ae
+[0m15:02:18.480688 [debug] [Thread-1 (]: Writing runtime sql for node "test.nyc_taxi.accepted_values_fct_trips_payment_type__CRD__CSH__UNK__NOC__DIS.3c850de1ae"
+[0m15:02:18.482721 [debug] [Thread-1 (]: dbt_clickhouse adapter: On test.nyc_taxi.accepted_values_fct_trips_payment_type__CRD__CSH__UNK__NOC__DIS.3c850de1ae: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "nyc_taxi", "target_name": "dev", "node_id": "test.nyc_taxi.accepted_values_fct_trips_payment_type__CRD__CSH__UNK__NOC__DIS.3c850de1ae"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with all_values as (
+
+    select
+        payment_type as value_field,
+        count(*) as n_records
+
+    from `nyc_taxi_dbt`.`fct_trips`
+    group by payment_type
+
+)
+
+select *
+from all_values
+where value_field not in (
+    'CRD','CSH','UNK','NOC','DIS'
+)
+
+
+
+  
+  
+    ) dbt_internal_test...
+[0m15:02:18.540854 [debug] [Thread-1 (]: dbt_clickhouse adapter: SQL status: OK in 0.06 seconds
+[0m15:02:18.544465 [error] [Thread-1 (]: 2 of 7 FAIL 1 accepted_values_fct_trips_payment_type__CRD__CSH__UNK__NOC__DIS .. [[31mFAIL 1[0m in 0.08s]
+[0m15:02:18.547717 [debug] [Thread-1 (]: Finished running node test.nyc_taxi.accepted_values_fct_trips_payment_type__CRD__CSH__UNK__NOC__DIS.3c850de1ae
+[0m15:02:18.549730 [debug] [Thread-1 (]: Began running node test.nyc_taxi.accepted_values_stg_trips_payment_type__CRD__CSH__UNK__NOC__DIS.073500a3c8
+[0m15:02:18.549730 [info ] [Thread-1 (]: 3 of 7 START test accepted_values_stg_trips_payment_type__CRD__CSH__UNK__NOC__DIS  [RUN]
+[0m15:02:18.552151 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.nyc_taxi.accepted_values_fct_trips_payment_type__CRD__CSH__UNK__NOC__DIS.3c850de1ae, now test.nyc_taxi.accepted_values_stg_trips_payment_type__CRD__CSH__UNK__NOC__DIS.073500a3c8)
+[0m15:02:18.552678 [debug] [Thread-1 (]: Began compiling node test.nyc_taxi.accepted_values_stg_trips_payment_type__CRD__CSH__UNK__NOC__DIS.073500a3c8
+[0m15:02:18.563008 [debug] [Thread-1 (]: Writing injected SQL for node "test.nyc_taxi.accepted_values_stg_trips_payment_type__CRD__CSH__UNK__NOC__DIS.073500a3c8"
+[0m15:02:18.563008 [debug] [Thread-1 (]: Began executing node test.nyc_taxi.accepted_values_stg_trips_payment_type__CRD__CSH__UNK__NOC__DIS.073500a3c8
+[0m15:02:18.568622 [debug] [Thread-1 (]: Writing runtime sql for node "test.nyc_taxi.accepted_values_stg_trips_payment_type__CRD__CSH__UNK__NOC__DIS.073500a3c8"
+[0m15:02:18.573306 [debug] [Thread-1 (]: dbt_clickhouse adapter: On test.nyc_taxi.accepted_values_stg_trips_payment_type__CRD__CSH__UNK__NOC__DIS.073500a3c8: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "nyc_taxi", "target_name": "dev", "node_id": "test.nyc_taxi.accepted_values_stg_trips_payment_type__CRD__CSH__UNK__NOC__DIS.073500a3c8"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with all_values as (
+
+    select
+        payment_type as value_field,
+        count(*) as n_records
+
+    from `nyc_taxi_dbt`.`stg_trips`
+    group by payment_type
+
+)
+
+select *
+from all_values
+where value_field not in (
+    'CRD','CSH','UNK','NOC','DIS'
+)
+
+
+
+  
+  
+    ) dbt_internal_test...
+[0m15:02:18.633806 [debug] [Thread-1 (]: dbt_clickhouse adapter: SQL status: OK in 0.06 seconds
+[0m15:02:18.636853 [error] [Thread-1 (]: 3 of 7 FAIL 1 accepted_values_stg_trips_payment_type__CRD__CSH__UNK__NOC__DIS .. [[31mFAIL 1[0m in 0.09s]
+[0m15:02:18.638804 [debug] [Thread-1 (]: Finished running node test.nyc_taxi.accepted_values_stg_trips_payment_type__CRD__CSH__UNK__NOC__DIS.073500a3c8
+[0m15:02:18.638804 [debug] [Thread-1 (]: Began running node test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626
+[0m15:02:18.638804 [info ] [Thread-1 (]: 4 of 7 START test not_null_dim_payment_type_payment_type ....................... [RUN]
+[0m15:02:18.638804 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.nyc_taxi.accepted_values_stg_trips_payment_type__CRD__CSH__UNK__NOC__DIS.073500a3c8, now test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626)
+[0m15:02:18.638804 [debug] [Thread-1 (]: Began compiling node test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626
+[0m15:02:18.654284 [debug] [Thread-1 (]: Writing injected SQL for node "test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626"
+[0m15:02:18.655800 [debug] [Thread-1 (]: Began executing node test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626
+[0m15:02:18.659059 [debug] [Thread-1 (]: Writing runtime sql for node "test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626"
+[0m15:02:18.663168 [debug] [Thread-1 (]: dbt_clickhouse adapter: On test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "nyc_taxi", "target_name": "dev", "node_id": "test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select payment_type
+from `nyc_taxi_dbt`.`dim_payment_type`
+where payment_type is null
+
+
+
+  
+  
+    ) dbt_internal_test...
+[0m15:02:18.713131 [debug] [Thread-1 (]: dbt_clickhouse adapter: SQL status: OK in 0.05 seconds
+[0m15:02:18.719863 [info ] [Thread-1 (]: 4 of 7 PASS not_null_dim_payment_type_payment_type ............................. [[32mPASS[0m in 0.08s]
+[0m15:02:18.719863 [debug] [Thread-1 (]: Finished running node test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626
+[0m15:02:18.719863 [debug] [Thread-1 (]: Began running node test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d
+[0m15:02:18.721872 [info ] [Thread-1 (]: 5 of 7 START test not_null_fct_trips_trip_id ................................... [RUN]
+[0m15:02:18.721872 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626, now test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d)
+[0m15:02:18.721872 [debug] [Thread-1 (]: Began compiling node test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d
+[0m15:02:18.730242 [debug] [Thread-1 (]: Writing injected SQL for node "test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d"
+[0m15:02:18.730242 [debug] [Thread-1 (]: Began executing node test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d
+[0m15:02:18.734256 [debug] [Thread-1 (]: Writing runtime sql for node "test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d"
+[0m15:02:18.737452 [debug] [Thread-1 (]: dbt_clickhouse adapter: On test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "nyc_taxi", "target_name": "dev", "node_id": "test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select trip_id
+from `nyc_taxi_dbt`.`fct_trips`
+where trip_id is null
+
+
+
+  
+  
+    ) dbt_internal_test...
+[0m15:02:18.786339 [debug] [Thread-1 (]: dbt_clickhouse adapter: SQL status: OK in 0.05 seconds
+[0m15:02:18.787481 [info ] [Thread-1 (]: 5 of 7 PASS not_null_fct_trips_trip_id ......................................... [[32mPASS[0m in 0.07s]
+[0m15:02:18.789259 [debug] [Thread-1 (]: Finished running node test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d
+[0m15:02:18.790538 [debug] [Thread-1 (]: Began running node test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57
+[0m15:02:18.791646 [info ] [Thread-1 (]: 6 of 7 START test not_null_int_trips_enriched_trip_id .......................... [RUN]
+[0m15:02:18.791646 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d, now test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57)
+[0m15:02:18.791646 [debug] [Thread-1 (]: Began compiling node test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57
+[0m15:02:18.799311 [debug] [Thread-1 (]: Writing injected SQL for node "test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57"
+[0m15:02:18.800824 [debug] [Thread-1 (]: Began executing node test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57
+[0m15:02:18.800824 [debug] [Thread-1 (]: Writing runtime sql for node "test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57"
+[0m15:02:18.805543 [debug] [Thread-1 (]: dbt_clickhouse adapter: On test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "nyc_taxi", "target_name": "dev", "node_id": "test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select trip_id
+from `nyc_taxi_dbt`.`int_trips_enriched`
+where trip_id is null
+
+
+
+  
+  
+    ) dbt_internal_test...
+[0m15:02:18.853019 [debug] [Thread-1 (]: dbt_clickhouse adapter: SQL status: OK in 0.05 seconds
+[0m15:02:18.861247 [info ] [Thread-1 (]: 6 of 7 PASS not_null_int_trips_enriched_trip_id ................................ [[32mPASS[0m in 0.07s]
+[0m15:02:18.862937 [debug] [Thread-1 (]: Finished running node test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57
+[0m15:02:18.862937 [debug] [Thread-1 (]: Began running node test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2
+[0m15:02:18.864960 [info ] [Thread-1 (]: 7 of 7 START test not_null_stg_trips_trip_id ................................... [RUN]
+[0m15:02:18.864960 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57, now test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2)
+[0m15:02:18.864960 [debug] [Thread-1 (]: Began compiling node test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2
+[0m15:02:18.873011 [debug] [Thread-1 (]: Writing injected SQL for node "test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2"
+[0m15:02:18.873011 [debug] [Thread-1 (]: Began executing node test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2
+[0m15:02:18.877430 [debug] [Thread-1 (]: Writing runtime sql for node "test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2"
+[0m15:02:18.878783 [debug] [Thread-1 (]: dbt_clickhouse adapter: On test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "nyc_taxi", "target_name": "dev", "node_id": "test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select trip_id
+from `nyc_taxi_dbt`.`stg_trips`
+where trip_id is null
+
+
+
+  
+  
+    ) dbt_internal_test...
+[0m15:02:18.930446 [debug] [Thread-1 (]: dbt_clickhouse adapter: SQL status: OK in 0.05 seconds
+[0m15:02:18.935356 [info ] [Thread-1 (]: 7 of 7 PASS not_null_stg_trips_trip_id ......................................... [[32mPASS[0m in 0.07s]
+[0m15:02:18.935356 [debug] [Thread-1 (]: Finished running node test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2
+[0m15:02:18.938562 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m15:02:18.938562 [debug] [MainThread]: Connection 'list__nyc_taxi_dbt' was left open.
+[0m15:02:18.938562 [debug] [MainThread]: On list__nyc_taxi_dbt: Close
+[0m15:02:18.938562 [debug] [MainThread]: Connection 'test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2' was left open.
+[0m15:02:18.940576 [debug] [MainThread]: On test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2: Close
+[0m15:02:18.940576 [info ] [MainThread]: 
+[0m15:02:18.940576 [info ] [MainThread]: Finished running 7 data tests in 0 hours 0 minutes and 1.92 seconds (1.92s).
+[0m15:02:18.940576 [debug] [MainThread]: Command end result
+[0m15:02:18.991560 [debug] [MainThread]: Wrote artifact WritableManifest to D:\Github\clickhouselab_dbt_lab\dbt\target\manifest.json
+[0m15:02:18.997227 [debug] [MainThread]: Wrote artifact SemanticManifest to D:\Github\clickhouselab_dbt_lab\dbt\target\semantic_manifest.json
+[0m15:02:19.011873 [debug] [MainThread]: Wrote artifact RunExecutionResult to D:\Github\clickhouselab_dbt_lab\dbt\target\run_results.json
+[0m15:02:19.011873 [info ] [MainThread]: 
+[0m15:02:19.013899 [info ] [MainThread]: [31mCompleted with 3 errors, 0 partial successes, and 0 warnings:[0m
+[0m15:02:19.013899 [info ] [MainThread]: 
+[0m15:02:19.013899 [error] [MainThread]: [31mFailure in test accepted_values_dim_payment_type_payment_type__CRD__CSH__UNK__NOC__DIS (models\schema.yml)[0m
+[0m15:02:19.015915 [error] [MainThread]:   Got 1 result, configured to fail if != 0
+[0m15:02:19.015915 [info ] [MainThread]: 
+[0m15:02:19.017429 [info ] [MainThread]:   compiled code at target\compiled\nyc_taxi\models\schema.yml\accepted_values_dim_payment_ty_d324e5c1e6ad4d4dd85651317c00cb4a.sql
+[0m15:02:19.017429 [info ] [MainThread]: 
+[0m15:02:19.019520 [error] [MainThread]: [31mFailure in test accepted_values_fct_trips_payment_type__CRD__CSH__UNK__NOC__DIS (models\schema.yml)[0m
+[0m15:02:19.021655 [error] [MainThread]:   Got 1 result, configured to fail if != 0
+[0m15:02:19.021655 [info ] [MainThread]: 
+[0m15:02:19.024237 [info ] [MainThread]:   compiled code at target\compiled\nyc_taxi\models\schema.yml\accepted_values_fct_trips_payment_type__CRD__CSH__UNK__NOC__DIS.sql
+[0m15:02:19.025363 [info ] [MainThread]: 
+[0m15:02:19.025363 [error] [MainThread]: [31mFailure in test accepted_values_stg_trips_payment_type__CRD__CSH__UNK__NOC__DIS (models\schema.yml)[0m
+[0m15:02:19.028189 [error] [MainThread]:   Got 1 result, configured to fail if != 0
+[0m15:02:19.028189 [info ] [MainThread]: 
+[0m15:02:19.028189 [info ] [MainThread]:   compiled code at target\compiled\nyc_taxi\models\schema.yml\accepted_values_stg_trips_payment_type__CRD__CSH__UNK__NOC__DIS.sql
+[0m15:02:19.030208 [info ] [MainThread]: 
+[0m15:02:19.030208 [info ] [MainThread]: Done. PASS=4 WARN=0 ERROR=3 SKIP=0 NO-OP=0 TOTAL=7
+[0m15:02:19.033180 [debug] [MainThread]: Command `dbt test` failed at 15:02:19.033180 after 5.00 seconds
+[0m15:02:19.033180 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D6984F7C50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D6990A6150>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D698517020>]}
+[0m15:02:19.034468 [debug] [MainThread]: Flushing usage events
+[0m15:02:19.959160 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m15:02:51.591524 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D6DA3112B0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D6D759CA10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D6DAA77CE0>]}
+
+
+============================== 15:02:51.596754 | 8632cd9b-3d12-4c62-81ae-f6a72ab79792 ==============================
+[0m15:02:51.596754 [info ] [MainThread]: Running with dbt=1.11.11
+[0m15:02:51.596754 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': '.', 'invocation_command': 'dbt test --profiles-dir .', 'indirect_selection': 'eager', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'D:\\Github\\clickhouselab_dbt_lab\\dbt\\logs'}
+[0m15:02:52.052070 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '8632cd9b-3d12-4c62-81ae-f6a72ab79792', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D6DC7C1460>]}
+[0m15:02:52.209587 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '8632cd9b-3d12-4c62-81ae-f6a72ab79792', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D6DB026630>]}
+[0m15:02:52.209587 [info ] [MainThread]: Registered adapter: clickhouse=1.10.0
+[0m15:02:52.760615 [debug] [MainThread]: checksum: 30a8cc8fdcbf66701b0944d4ccce3fa46dd04b61e5df68b9f16d57b2e0e3f0be, vars: {}, profile: , target: , version: 1.11.11
+[0m15:02:53.154771 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 1 files changed.
+[0m15:02:53.157665 [debug] [MainThread]: Partial parsing: updated file: nyc_taxi://models\schema.yml
+[0m15:02:54.827781 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '8632cd9b-3d12-4c62-81ae-f6a72ab79792', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D6DCF48560>]}
+[0m15:02:55.085196 [debug] [MainThread]: Wrote artifact WritableManifest to D:\Github\clickhouselab_dbt_lab\dbt\target\manifest.json
+[0m15:02:55.089665 [debug] [MainThread]: Wrote artifact SemanticManifest to D:\Github\clickhouselab_dbt_lab\dbt\target\semantic_manifest.json
+[0m15:02:55.126806 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '8632cd9b-3d12-4c62-81ae-f6a72ab79792', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D6DCF788F0>]}
+[0m15:02:55.126806 [info ] [MainThread]: Found 5 models, 7 data tests, 1 source, 523 macros
+[0m15:02:55.126806 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '8632cd9b-3d12-4c62-81ae-f6a72ab79792', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D6DCEE6750>]}
+[0m15:02:55.135036 [info ] [MainThread]: 
+[0m15:02:55.135036 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m15:02:55.137048 [info ] [MainThread]: 
+[0m15:02:55.137048 [debug] [MainThread]: Acquiring new clickhouse connection 'master'
+[0m15:02:55.149355 [debug] [ThreadPool]: Acquiring new clickhouse connection 'list__nyc_taxi_dbt'
+[0m15:02:55.173685 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m15:02:55.759378 [debug] [ThreadPool]: dbt_clickhouse adapter: On list__nyc_taxi_dbt: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "nyc_taxi", "target_name": "dev", "connection_name": "list__nyc_taxi_dbt"} */
+with mv_sources as (
+      -- Find all MVs and their target tables (database and name of the MV, plus the SELECT SQL)
+      select
+        name as mv_name,
+        database as mv_database,
+        any(as_select) as mv_sql,
+        any(replaceRegexpOne(create_table_query, '.*TO\\s+`?([^`\\s(]+)`?\\.`?([^`\\s(]+)`?.*', '\\1.\\2')) as target_fqn
+      
+      from system.tables
+      
+      where engine = 'MaterializedView'
+        and create_table_query like '%TO %'
+      group by mv_name, mv_database
+    )
+    select
+      t.name as name,
+      t.database as schema,
+      multiIf(
+        t.engine = 'MaterializedView', 'materialized_view',
+        t.engine = 'View', 'view',
+        t.engine = 'Dictionary', 'dictionary',
+        'table'
+      ) as type,
+      db.engine as db_engine,
+      groupArrayIf(
+        map('schema', mv_sources.mv_database, 'name', mv_sources.mv_name, 'sql', mv_sources.mv_sql),
+        mv_sources.mv_name != ''
+      ) as mvs_pointing_to_it,0 as is_on_cluster
+        from system.tables as t
+      
+        join system.databases as db on t.database = db.name
+        left join mv_sources on mv_sources.target_fqn = concat(t.database, '.', t.name)
+      where schema = 'nyc_taxi_dbt'
+      group by name, schema, type, db_engine
+
+  ...
+[0m15:02:55.818683 [debug] [ThreadPool]: dbt_clickhouse adapter: SQL status: OK in 0.06 seconds
+[0m15:02:55.908323 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '8632cd9b-3d12-4c62-81ae-f6a72ab79792', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D6DCCB29F0>]}
+[0m15:02:55.912869 [debug] [Thread-1 (]: Began running node test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CSH__CRE__NOC__DIS.b60005ec38
+[0m15:02:55.912869 [info ] [Thread-1 (]: 1 of 7 START test accepted_values_dim_payment_type_payment_type__CSH__CRE__NOC__DIS  [RUN]
+[0m15:02:55.912869 [debug] [Thread-1 (]: Acquiring new clickhouse connection 'test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CSH__CRE__NOC__DIS.b60005ec38'
+[0m15:02:55.912869 [debug] [Thread-1 (]: Began compiling node test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CSH__CRE__NOC__DIS.b60005ec38
+[0m15:02:55.931765 [debug] [Thread-1 (]: Writing injected SQL for node "test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CSH__CRE__NOC__DIS.b60005ec38"
+[0m15:02:55.931765 [debug] [Thread-1 (]: Began executing node test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CSH__CRE__NOC__DIS.b60005ec38
+[0m15:02:55.969964 [debug] [Thread-1 (]: Writing runtime sql for node "test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CSH__CRE__NOC__DIS.b60005ec38"
+[0m15:02:55.969964 [debug] [Thread-1 (]: Opening a new connection, currently in state init
+[0m15:02:56.502352 [debug] [Thread-1 (]: dbt_clickhouse adapter: On test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CSH__CRE__NOC__DIS.b60005ec38: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "nyc_taxi", "target_name": "dev", "node_id": "test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CSH__CRE__NOC__DIS.b60005ec38"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with all_values as (
+
+    select
+        payment_type as value_field,
+        count(*) as n_records
+
+    from `nyc_taxi_dbt`.`dim_payment_type`
+    group by payment_type
+
+)
+
+select *
+from all_values
+where value_field not in (
+    'CSH','CRE','NOC','DIS'
+)
+
+
+
+  
+  
+    ) dbt_internal_test...
+[0m15:02:56.621291 [debug] [Thread-1 (]: dbt_clickhouse adapter: SQL status: OK in 0.12 seconds
+[0m15:02:56.631298 [info ] [Thread-1 (]: 1 of 7 PASS accepted_values_dim_payment_type_payment_type__CSH__CRE__NOC__DIS .. [[32mPASS[0m in 0.72s]
+[0m15:02:56.632397 [debug] [Thread-1 (]: Finished running node test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CSH__CRE__NOC__DIS.b60005ec38
+[0m15:02:56.632907 [debug] [Thread-1 (]: Began running node test.nyc_taxi.accepted_values_fct_trips_payment_type__CSH__CRE__NOC__DIS.5cb7067779
+[0m15:02:56.633921 [info ] [Thread-1 (]: 2 of 7 START test accepted_values_fct_trips_payment_type__CSH__CRE__NOC__DIS ... [RUN]
+[0m15:02:56.635249 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CSH__CRE__NOC__DIS.b60005ec38, now test.nyc_taxi.accepted_values_fct_trips_payment_type__CSH__CRE__NOC__DIS.5cb7067779)
+[0m15:02:56.636312 [debug] [Thread-1 (]: Began compiling node test.nyc_taxi.accepted_values_fct_trips_payment_type__CSH__CRE__NOC__DIS.5cb7067779
+[0m15:02:56.643947 [debug] [Thread-1 (]: Writing injected SQL for node "test.nyc_taxi.accepted_values_fct_trips_payment_type__CSH__CRE__NOC__DIS.5cb7067779"
+[0m15:02:56.644964 [debug] [Thread-1 (]: Began executing node test.nyc_taxi.accepted_values_fct_trips_payment_type__CSH__CRE__NOC__DIS.5cb7067779
+[0m15:02:56.650441 [debug] [Thread-1 (]: Writing runtime sql for node "test.nyc_taxi.accepted_values_fct_trips_payment_type__CSH__CRE__NOC__DIS.5cb7067779"
+[0m15:02:56.652451 [debug] [Thread-1 (]: dbt_clickhouse adapter: On test.nyc_taxi.accepted_values_fct_trips_payment_type__CSH__CRE__NOC__DIS.5cb7067779: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "nyc_taxi", "target_name": "dev", "node_id": "test.nyc_taxi.accepted_values_fct_trips_payment_type__CSH__CRE__NOC__DIS.5cb7067779"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with all_values as (
+
+    select
+        payment_type as value_field,
+        count(*) as n_records
+
+    from `nyc_taxi_dbt`.`fct_trips`
+    group by payment_type
+
+)
+
+select *
+from all_values
+where value_field not in (
+    'CSH','CRE','NOC','DIS'
+)
+
+
+
+  
+  
+    ) dbt_internal_test...
+[0m15:02:56.666364 [debug] [Thread-1 (]: dbt_clickhouse adapter: SQL status: OK in 0.01 seconds
+[0m15:02:56.670177 [info ] [Thread-1 (]: 2 of 7 PASS accepted_values_fct_trips_payment_type__CSH__CRE__NOC__DIS ......... [[32mPASS[0m in 0.03s]
+[0m15:02:56.672636 [debug] [Thread-1 (]: Finished running node test.nyc_taxi.accepted_values_fct_trips_payment_type__CSH__CRE__NOC__DIS.5cb7067779
+[0m15:02:56.673659 [debug] [Thread-1 (]: Began running node test.nyc_taxi.accepted_values_stg_trips_payment_type__CSH__CRE__NOC__DIS.5674219f57
+[0m15:02:56.674660 [info ] [Thread-1 (]: 3 of 7 START test accepted_values_stg_trips_payment_type__CSH__CRE__NOC__DIS ... [RUN]
+[0m15:02:56.675651 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.nyc_taxi.accepted_values_fct_trips_payment_type__CSH__CRE__NOC__DIS.5cb7067779, now test.nyc_taxi.accepted_values_stg_trips_payment_type__CSH__CRE__NOC__DIS.5674219f57)
+[0m15:02:56.675651 [debug] [Thread-1 (]: Began compiling node test.nyc_taxi.accepted_values_stg_trips_payment_type__CSH__CRE__NOC__DIS.5674219f57
+[0m15:02:56.684637 [debug] [Thread-1 (]: Writing injected SQL for node "test.nyc_taxi.accepted_values_stg_trips_payment_type__CSH__CRE__NOC__DIS.5674219f57"
+[0m15:02:56.686638 [debug] [Thread-1 (]: Began executing node test.nyc_taxi.accepted_values_stg_trips_payment_type__CSH__CRE__NOC__DIS.5674219f57
+[0m15:02:56.691158 [debug] [Thread-1 (]: Writing runtime sql for node "test.nyc_taxi.accepted_values_stg_trips_payment_type__CSH__CRE__NOC__DIS.5674219f57"
+[0m15:02:56.692769 [debug] [Thread-1 (]: dbt_clickhouse adapter: On test.nyc_taxi.accepted_values_stg_trips_payment_type__CSH__CRE__NOC__DIS.5674219f57: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "nyc_taxi", "target_name": "dev", "node_id": "test.nyc_taxi.accepted_values_stg_trips_payment_type__CSH__CRE__NOC__DIS.5674219f57"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+with all_values as (
+
+    select
+        payment_type as value_field,
+        count(*) as n_records
+
+    from `nyc_taxi_dbt`.`stg_trips`
+    group by payment_type
+
+)
+
+select *
+from all_values
+where value_field not in (
+    'CSH','CRE','NOC','DIS'
+)
+
+
+
+  
+  
+    ) dbt_internal_test...
+[0m15:02:56.756681 [debug] [Thread-1 (]: dbt_clickhouse adapter: SQL status: OK in 0.06 seconds
+[0m15:02:56.759466 [info ] [Thread-1 (]: 3 of 7 PASS accepted_values_stg_trips_payment_type__CSH__CRE__NOC__DIS ......... [[32mPASS[0m in 0.08s]
+[0m15:02:56.760978 [debug] [Thread-1 (]: Finished running node test.nyc_taxi.accepted_values_stg_trips_payment_type__CSH__CRE__NOC__DIS.5674219f57
+[0m15:02:56.761992 [debug] [Thread-1 (]: Began running node test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626
+[0m15:02:56.762997 [info ] [Thread-1 (]: 4 of 7 START test not_null_dim_payment_type_payment_type ....................... [RUN]
+[0m15:02:56.764184 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.nyc_taxi.accepted_values_stg_trips_payment_type__CSH__CRE__NOC__DIS.5674219f57, now test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626)
+[0m15:02:56.765182 [debug] [Thread-1 (]: Began compiling node test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626
+[0m15:02:56.779297 [debug] [Thread-1 (]: Writing injected SQL for node "test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626"
+[0m15:02:56.780940 [debug] [Thread-1 (]: Began executing node test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626
+[0m15:02:56.786074 [debug] [Thread-1 (]: Writing runtime sql for node "test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626"
+[0m15:02:56.787281 [debug] [Thread-1 (]: dbt_clickhouse adapter: On test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "nyc_taxi", "target_name": "dev", "node_id": "test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select payment_type
+from `nyc_taxi_dbt`.`dim_payment_type`
+where payment_type is null
+
+
+
+  
+  
+    ) dbt_internal_test...
+[0m15:02:56.842104 [debug] [Thread-1 (]: dbt_clickhouse adapter: SQL status: OK in 0.05 seconds
+[0m15:02:56.845586 [info ] [Thread-1 (]: 4 of 7 PASS not_null_dim_payment_type_payment_type ............................. [[32mPASS[0m in 0.08s]
+[0m15:02:56.846585 [debug] [Thread-1 (]: Finished running node test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626
+[0m15:02:56.846585 [debug] [Thread-1 (]: Began running node test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d
+[0m15:02:56.847584 [info ] [Thread-1 (]: 5 of 7 START test not_null_fct_trips_trip_id ................................... [RUN]
+[0m15:02:56.848585 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626, now test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d)
+[0m15:02:56.848585 [debug] [Thread-1 (]: Began compiling node test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d
+[0m15:02:56.857816 [debug] [Thread-1 (]: Writing injected SQL for node "test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d"
+[0m15:02:56.857816 [debug] [Thread-1 (]: Began executing node test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d
+[0m15:02:56.863358 [debug] [Thread-1 (]: Writing runtime sql for node "test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d"
+[0m15:02:56.865131 [debug] [Thread-1 (]: dbt_clickhouse adapter: On test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "nyc_taxi", "target_name": "dev", "node_id": "test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select trip_id
+from `nyc_taxi_dbt`.`fct_trips`
+where trip_id is null
+
+
+
+  
+  
+    ) dbt_internal_test...
+[0m15:02:56.916693 [debug] [Thread-1 (]: dbt_clickhouse adapter: SQL status: OK in 0.05 seconds
+[0m15:02:56.918703 [info ] [Thread-1 (]: 5 of 7 PASS not_null_fct_trips_trip_id ......................................... [[32mPASS[0m in 0.07s]
+[0m15:02:56.918703 [debug] [Thread-1 (]: Finished running node test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d
+[0m15:02:56.918703 [debug] [Thread-1 (]: Began running node test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57
+[0m15:02:56.918703 [info ] [Thread-1 (]: 6 of 7 START test not_null_int_trips_enriched_trip_id .......................... [RUN]
+[0m15:02:56.918703 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d, now test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57)
+[0m15:02:56.924714 [debug] [Thread-1 (]: Began compiling node test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57
+[0m15:02:56.928619 [debug] [Thread-1 (]: Writing injected SQL for node "test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57"
+[0m15:02:56.928619 [debug] [Thread-1 (]: Began executing node test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57
+[0m15:02:56.935027 [debug] [Thread-1 (]: Writing runtime sql for node "test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57"
+[0m15:02:56.935027 [debug] [Thread-1 (]: dbt_clickhouse adapter: On test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "nyc_taxi", "target_name": "dev", "node_id": "test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select trip_id
+from `nyc_taxi_dbt`.`int_trips_enriched`
+where trip_id is null
+
+
+
+  
+  
+    ) dbt_internal_test...
+[0m15:02:56.994330 [debug] [Thread-1 (]: dbt_clickhouse adapter: SQL status: OK in 0.06 seconds
+[0m15:02:56.996341 [info ] [Thread-1 (]: 6 of 7 PASS not_null_int_trips_enriched_trip_id ................................ [[32mPASS[0m in 0.08s]
+[0m15:02:56.998164 [debug] [Thread-1 (]: Finished running node test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57
+[0m15:02:56.998164 [debug] [Thread-1 (]: Began running node test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2
+[0m15:02:57.000176 [info ] [Thread-1 (]: 7 of 7 START test not_null_stg_trips_trip_id ................................... [RUN]
+[0m15:02:57.000176 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57, now test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2)
+[0m15:02:57.002548 [debug] [Thread-1 (]: Began compiling node test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2
+[0m15:02:57.007183 [debug] [Thread-1 (]: Writing injected SQL for node "test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2"
+[0m15:02:57.007183 [debug] [Thread-1 (]: Began executing node test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2
+[0m15:02:57.007183 [debug] [Thread-1 (]: Writing runtime sql for node "test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2"
+[0m15:02:57.017006 [debug] [Thread-1 (]: dbt_clickhouse adapter: On test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "nyc_taxi", "target_name": "dev", "node_id": "test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2"} */
+
+    
+    select
+      count(*) as failures,
+      count(*) != 0 as should_warn,
+      count(*) != 0 as should_error
+    from (
+      
+    
+  
+    
+    
+
+
+
+select trip_id
+from `nyc_taxi_dbt`.`stg_trips`
+where trip_id is null
+
+
+
+  
+  
+    ) dbt_internal_test...
+[0m15:02:57.071974 [debug] [Thread-1 (]: dbt_clickhouse adapter: SQL status: OK in 0.05 seconds
+[0m15:02:57.073983 [info ] [Thread-1 (]: 7 of 7 PASS not_null_stg_trips_trip_id ......................................... [[32mPASS[0m in 0.07s]
+[0m15:02:57.073983 [debug] [Thread-1 (]: Finished running node test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2
+[0m15:02:57.078899 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m15:02:57.079928 [debug] [MainThread]: Connection 'list__nyc_taxi_dbt' was left open.
+[0m15:02:57.079928 [debug] [MainThread]: On list__nyc_taxi_dbt: Close
+[0m15:02:57.079928 [debug] [MainThread]: Connection 'test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2' was left open.
+[0m15:02:57.079928 [debug] [MainThread]: On test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2: Close
+[0m15:02:57.081951 [info ] [MainThread]: 
+[0m15:02:57.081951 [info ] [MainThread]: Finished running 7 data tests in 0 hours 0 minutes and 1.94 seconds (1.94s).
+[0m15:02:57.085525 [debug] [MainThread]: Command end result
+[0m15:02:57.142788 [debug] [MainThread]: Wrote artifact WritableManifest to D:\Github\clickhouselab_dbt_lab\dbt\target\manifest.json
+[0m15:02:57.145790 [debug] [MainThread]: Wrote artifact SemanticManifest to D:\Github\clickhouselab_dbt_lab\dbt\target\semantic_manifest.json
+[0m15:02:57.158072 [debug] [MainThread]: Wrote artifact RunExecutionResult to D:\Github\clickhouselab_dbt_lab\dbt\target\run_results.json
+[0m15:02:57.159072 [info ] [MainThread]: 
+[0m15:02:57.160079 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m15:02:57.160079 [info ] [MainThread]: 
+[0m15:02:57.161080 [info ] [MainThread]: Done. PASS=7 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=7
+[0m15:02:57.162207 [debug] [MainThread]: Command `dbt test` succeeded at 15:02:57.162207 after 5.83 seconds
+[0m15:02:57.163208 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D6DAA77CE0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D6DAA96360>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002D6DCDAAB40>]}
+[0m15:02:57.163208 [debug] [MainThread]: Flushing usage events
+[0m15:02:58.180640 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m15:59:11.315898 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000208E884A360>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000208EB671C40>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000208EB672C00>]}
+
+
+============================== 15:59:11.321390 | 31719e72-5eb3-41cf-bd1e-1740746c01ab ==============================
+[0m15:59:11.321390 [info ] [MainThread]: Running with dbt=1.11.11
+[0m15:59:11.321390 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': 'D:\\Github\\clickhouselab_dbt_lab\\dbt', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'use_colors': 'True', 'invocation_command': 'dbt docs generate --project-dir D:\\Github\\clickhouselab_dbt_lab\\dbt --profiles-dir D:\\Github\\clickhouselab_dbt_lab\\dbt', 'use_experimental_parser': 'False', 'log_path': 'D:\\Github\\clickhouselab_dbt_lab\\dbt\\logs'}
+[0m15:59:11.614508 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '31719e72-5eb3-41cf-bd1e-1740746c01ab', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000208ED1D9D30>]}
+[0m15:59:11.735081 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '31719e72-5eb3-41cf-bd1e-1740746c01ab', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000208E884A360>]}
+[0m15:59:11.736153 [info ] [MainThread]: Registered adapter: clickhouse=1.10.0
+[0m15:59:11.981633 [debug] [MainThread]: checksum: 30a8cc8fdcbf66701b0944d4ccce3fa46dd04b61e5df68b9f16d57b2e0e3f0be, vars: {}, profile: , target: , version: 1.11.11
+[0m15:59:12.146946 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m15:59:12.146946 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m15:59:12.146946 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m15:59:12.204996 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '31719e72-5eb3-41cf-bd1e-1740746c01ab', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000208ED17C440>]}
+[0m15:59:12.215687 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '31719e72-5eb3-41cf-bd1e-1740746c01ab', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000208ED4BBD70>]}
+[0m15:59:12.217695 [info ] [MainThread]: Found 5 models, 7 data tests, 1 source, 523 macros
+[0m15:59:12.217695 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '31719e72-5eb3-41cf-bd1e-1740746c01ab', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000208ED48A4E0>]}
+[0m15:59:12.219853 [info ] [MainThread]: 
+[0m15:59:12.219853 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m15:59:12.219853 [info ] [MainThread]: 
+[0m15:59:12.219853 [debug] [MainThread]: Acquiring new clickhouse connection 'master'
+[0m15:59:12.229349 [debug] [ThreadPool]: Acquiring new clickhouse connection 'list__nyc_taxi_dbt'
+[0m15:59:12.249838 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m15:59:15.674544 [debug] [ThreadPool]: dbt_clickhouse adapter: On list__nyc_taxi_dbt: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "nyc_taxi", "target_name": "dev", "connection_name": "list__nyc_taxi_dbt"} */
+with mv_sources as (
+      -- Find all MVs and their target tables (database and name of the MV, plus the SELECT SQL)
+      select
+        name as mv_name,
+        database as mv_database,
+        any(as_select) as mv_sql,
+        any(replaceRegexpOne(create_table_query, '.*TO\\s+`?([^`\\s(]+)`?\\.`?([^`\\s(]+)`?.*', '\\1.\\2')) as target_fqn
+      
+      from system.tables
+      
+      where engine = 'MaterializedView'
+        and create_table_query like '%TO %'
+      group by mv_name, mv_database
+    )
+    select
+      t.name as name,
+      t.database as schema,
+      multiIf(
+        t.engine = 'MaterializedView', 'materialized_view',
+        t.engine = 'View', 'view',
+        t.engine = 'Dictionary', 'dictionary',
+        'table'
+      ) as type,
+      db.engine as db_engine,
+      groupArrayIf(
+        map('schema', mv_sources.mv_database, 'name', mv_sources.mv_name, 'sql', mv_sources.mv_sql),
+        mv_sources.mv_name != ''
+      ) as mvs_pointing_to_it,0 as is_on_cluster
+        from system.tables as t
+      
+        join system.databases as db on t.database = db.name
+        left join mv_sources on mv_sources.target_fqn = concat(t.database, '.', t.name)
+      where schema = 'nyc_taxi_dbt'
+      group by name, schema, type, db_engine
+
+  ...
+[0m15:59:15.797853 [debug] [ThreadPool]: dbt_clickhouse adapter: SQL status: OK in 0.12 seconds
+[0m15:59:15.943078 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '31719e72-5eb3-41cf-bd1e-1740746c01ab', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000208ED4F6F30>]}
+[0m15:59:15.948461 [debug] [Thread-1 (]: Began running node model.nyc_taxi.stg_trips
+[0m15:59:15.950516 [debug] [Thread-1 (]: Acquiring new clickhouse connection 'model.nyc_taxi.stg_trips'
+[0m15:59:15.950516 [debug] [Thread-1 (]: Began compiling node model.nyc_taxi.stg_trips
+[0m15:59:15.970587 [debug] [Thread-1 (]: Writing injected SQL for node "model.nyc_taxi.stg_trips"
+[0m15:59:15.971586 [debug] [Thread-1 (]: Began executing node model.nyc_taxi.stg_trips
+[0m15:59:15.973588 [debug] [Thread-1 (]: Finished running node model.nyc_taxi.stg_trips
+[0m15:59:15.974587 [debug] [Thread-1 (]: Began running node model.nyc_taxi.int_trips_enriched
+[0m15:59:15.976099 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.nyc_taxi.stg_trips, now model.nyc_taxi.int_trips_enriched)
+[0m15:59:15.977114 [debug] [Thread-1 (]: Began compiling node model.nyc_taxi.int_trips_enriched
+[0m15:59:15.984924 [debug] [Thread-1 (]: Writing injected SQL for node "model.nyc_taxi.int_trips_enriched"
+[0m15:59:15.986435 [debug] [Thread-1 (]: Began executing node model.nyc_taxi.int_trips_enriched
+[0m15:59:15.988826 [debug] [Thread-1 (]: Finished running node model.nyc_taxi.int_trips_enriched
+[0m15:59:15.989822 [debug] [Thread-1 (]: Began running node test.nyc_taxi.accepted_values_stg_trips_payment_type__CSH__CRE__NOC__DIS.5674219f57
+[0m15:59:15.989822 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.nyc_taxi.int_trips_enriched, now test.nyc_taxi.accepted_values_stg_trips_payment_type__CSH__CRE__NOC__DIS.5674219f57)
+[0m15:59:15.991312 [debug] [Thread-1 (]: Began compiling node test.nyc_taxi.accepted_values_stg_trips_payment_type__CSH__CRE__NOC__DIS.5674219f57
+[0m15:59:16.025226 [debug] [Thread-1 (]: Writing injected SQL for node "test.nyc_taxi.accepted_values_stg_trips_payment_type__CSH__CRE__NOC__DIS.5674219f57"
+[0m15:59:16.026225 [debug] [Thread-1 (]: Began executing node test.nyc_taxi.accepted_values_stg_trips_payment_type__CSH__CRE__NOC__DIS.5674219f57
+[0m15:59:16.027734 [debug] [Thread-1 (]: Finished running node test.nyc_taxi.accepted_values_stg_trips_payment_type__CSH__CRE__NOC__DIS.5674219f57
+[0m15:59:16.028746 [debug] [Thread-1 (]: Began running node test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2
+[0m15:59:16.029746 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.nyc_taxi.accepted_values_stg_trips_payment_type__CSH__CRE__NOC__DIS.5674219f57, now test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2)
+[0m15:59:16.030745 [debug] [Thread-1 (]: Began compiling node test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2
+[0m15:59:16.047684 [debug] [Thread-1 (]: Writing injected SQL for node "test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2"
+[0m15:59:16.049482 [debug] [Thread-1 (]: Began executing node test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2
+[0m15:59:16.050792 [debug] [Thread-1 (]: Finished running node test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2
+[0m15:59:16.052246 [debug] [Thread-1 (]: Began running node model.nyc_taxi.fct_trips
+[0m15:59:16.054258 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2, now model.nyc_taxi.fct_trips)
+[0m15:59:16.054258 [debug] [Thread-1 (]: Began compiling node model.nyc_taxi.fct_trips
+[0m15:59:16.058277 [debug] [Thread-1 (]: Writing injected SQL for node "model.nyc_taxi.fct_trips"
+[0m15:59:16.060331 [debug] [Thread-1 (]: Began executing node model.nyc_taxi.fct_trips
+[0m15:59:16.060331 [debug] [Thread-1 (]: Finished running node model.nyc_taxi.fct_trips
+[0m15:59:16.063290 [debug] [Thread-1 (]: Began running node test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57
+[0m15:59:16.064493 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.nyc_taxi.fct_trips, now test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57)
+[0m15:59:16.064493 [debug] [Thread-1 (]: Began compiling node test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57
+[0m15:59:16.078584 [debug] [Thread-1 (]: Writing injected SQL for node "test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57"
+[0m15:59:16.080593 [debug] [Thread-1 (]: Began executing node test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57
+[0m15:59:16.082235 [debug] [Thread-1 (]: Finished running node test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57
+[0m15:59:16.083084 [debug] [Thread-1 (]: Began running node model.nyc_taxi.agg_hourly_demand
+[0m15:59:16.084225 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57, now model.nyc_taxi.agg_hourly_demand)
+[0m15:59:16.085251 [debug] [Thread-1 (]: Began compiling node model.nyc_taxi.agg_hourly_demand
+[0m15:59:16.092047 [debug] [Thread-1 (]: Writing injected SQL for node "model.nyc_taxi.agg_hourly_demand"
+[0m15:59:16.094182 [debug] [Thread-1 (]: Began executing node model.nyc_taxi.agg_hourly_demand
+[0m15:59:16.096200 [debug] [Thread-1 (]: Finished running node model.nyc_taxi.agg_hourly_demand
+[0m15:59:16.097199 [debug] [Thread-1 (]: Began running node model.nyc_taxi.dim_payment_type
+[0m15:59:16.097903 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.nyc_taxi.agg_hourly_demand, now model.nyc_taxi.dim_payment_type)
+[0m15:59:16.098912 [debug] [Thread-1 (]: Began compiling node model.nyc_taxi.dim_payment_type
+[0m15:59:16.105176 [debug] [Thread-1 (]: Writing injected SQL for node "model.nyc_taxi.dim_payment_type"
+[0m15:59:16.106176 [debug] [Thread-1 (]: Began executing node model.nyc_taxi.dim_payment_type
+[0m15:59:16.107178 [debug] [Thread-1 (]: Finished running node model.nyc_taxi.dim_payment_type
+[0m15:59:16.108179 [debug] [Thread-1 (]: Began running node test.nyc_taxi.accepted_values_fct_trips_payment_type__CSH__CRE__NOC__DIS.5cb7067779
+[0m15:59:16.109179 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.nyc_taxi.dim_payment_type, now test.nyc_taxi.accepted_values_fct_trips_payment_type__CSH__CRE__NOC__DIS.5cb7067779)
+[0m15:59:16.109179 [debug] [Thread-1 (]: Began compiling node test.nyc_taxi.accepted_values_fct_trips_payment_type__CSH__CRE__NOC__DIS.5cb7067779
+[0m15:59:16.119694 [debug] [Thread-1 (]: Writing injected SQL for node "test.nyc_taxi.accepted_values_fct_trips_payment_type__CSH__CRE__NOC__DIS.5cb7067779"
+[0m15:59:16.121208 [debug] [Thread-1 (]: Began executing node test.nyc_taxi.accepted_values_fct_trips_payment_type__CSH__CRE__NOC__DIS.5cb7067779
+[0m15:59:16.122206 [debug] [Thread-1 (]: Finished running node test.nyc_taxi.accepted_values_fct_trips_payment_type__CSH__CRE__NOC__DIS.5cb7067779
+[0m15:59:16.123207 [debug] [Thread-1 (]: Began running node test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d
+[0m15:59:16.124292 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.nyc_taxi.accepted_values_fct_trips_payment_type__CSH__CRE__NOC__DIS.5cb7067779, now test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d)
+[0m15:59:16.125305 [debug] [Thread-1 (]: Began compiling node test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d
+[0m15:59:16.150770 [debug] [Thread-1 (]: Writing injected SQL for node "test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d"
+[0m15:59:16.152280 [debug] [Thread-1 (]: Began executing node test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d
+[0m15:59:16.153369 [debug] [Thread-1 (]: Finished running node test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d
+[0m15:59:16.154483 [debug] [Thread-1 (]: Began running node test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CSH__CRE__NOC__DIS.b60005ec38
+[0m15:59:16.155505 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d, now test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CSH__CRE__NOC__DIS.b60005ec38)
+[0m15:59:16.156505 [debug] [Thread-1 (]: Began compiling node test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CSH__CRE__NOC__DIS.b60005ec38
+[0m15:59:16.167289 [debug] [Thread-1 (]: Writing injected SQL for node "test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CSH__CRE__NOC__DIS.b60005ec38"
+[0m15:59:16.169778 [debug] [Thread-1 (]: Began executing node test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CSH__CRE__NOC__DIS.b60005ec38
+[0m15:59:16.170780 [debug] [Thread-1 (]: Finished running node test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CSH__CRE__NOC__DIS.b60005ec38
+[0m15:59:16.171780 [debug] [Thread-1 (]: Began running node test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626
+[0m15:59:16.173289 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CSH__CRE__NOC__DIS.b60005ec38, now test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626)
+[0m15:59:16.174301 [debug] [Thread-1 (]: Began compiling node test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626
+[0m15:59:16.183929 [debug] [Thread-1 (]: Writing injected SQL for node "test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626"
+[0m15:59:16.186541 [debug] [Thread-1 (]: Began executing node test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626
+[0m15:59:16.187559 [debug] [Thread-1 (]: Finished running node test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626
+[0m15:59:16.189553 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m15:59:16.189553 [debug] [MainThread]: Connection 'list__nyc_taxi_dbt' was left open.
+[0m15:59:16.190553 [debug] [MainThread]: On list__nyc_taxi_dbt: Close
+[0m15:59:16.191554 [debug] [MainThread]: Connection 'test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626' was properly closed.
+[0m15:59:16.198069 [debug] [MainThread]: Command end result
+[0m15:59:16.622795 [debug] [MainThread]: Wrote artifact WritableManifest to D:\Github\clickhouselab_dbt_lab\dbt\target\manifest.json
+[0m15:59:16.627301 [debug] [MainThread]: Wrote artifact SemanticManifest to D:\Github\clickhouselab_dbt_lab\dbt\target\semantic_manifest.json
+[0m15:59:16.640045 [debug] [MainThread]: Wrote artifact RunExecutionResult to D:\Github\clickhouselab_dbt_lab\dbt\target\run_results.json
+[0m15:59:16.640045 [debug] [MainThread]: Acquiring new clickhouse connection 'generate_catalog'
+[0m15:59:16.640045 [info ] [MainThread]: Building catalog
+[0m15:59:16.679237 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m15:59:17.303406 [debug] [MainThread]: dbt_clickhouse adapter: On generate_catalog: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "nyc_taxi", "target_name": "dev", "connection_name": "generate_catalog"} */
+select
+      '' as table_database,
+      columns.database as table_schema,
+      columns.table as table_name,
+      if(tables.engine not in ('MaterializedView', 'View'), 'table', 'view') as table_type,
+      nullIf(tables.comment, '') as table_comment,
+      columns.name as column_name,
+      columns.position as column_index,
+      columns.type as column_type,
+      nullIf(columns.comment, '') as column_comment,
+      null as table_owner
+    from system.columns as columns
+    join system.tables as tables on tables.database = columns.database and tables.name = columns.table
+    where database != 'system' and
+    (columns.database = 'nyc_taxi_dbt' or columns.database = 'nyc_taxi')
+    order by columns.database, columns.table, columns.position...
+[0m15:59:17.371902 [debug] [MainThread]: dbt_clickhouse adapter: SQL status: OK in 0.06 seconds
+[0m15:59:17.388941 [debug] [MainThread]: Wrote artifact CatalogArtifact to D:\Github\clickhouselab_dbt_lab\dbt\target\catalog.json
+[0m15:59:17.437547 [debug] [MainThread]: Wrote artifact WritableManifest to D:\Github\clickhouselab_dbt_lab\dbt\target\manifest.json
+[0m15:59:17.440120 [debug] [MainThread]: Wrote artifact SemanticManifest to D:\Github\clickhouselab_dbt_lab\dbt\target\semantic_manifest.json
+[0m15:59:17.442144 [info ] [MainThread]: Catalog written to D:\Github\clickhouselab_dbt_lab\dbt\target\catalog.json
+[0m15:59:17.443168 [debug] [MainThread]: Command `dbt docs generate` succeeded at 15:59:17.443168 after 6.27 seconds
+[0m15:59:17.443168 [debug] [MainThread]: Connection 'generate_catalog' was left open.
+[0m15:59:17.443168 [debug] [MainThread]: On generate_catalog: Close
+[0m15:59:17.443168 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000208EA9E2630>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000208EA9E25A0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000208EAA536E0>]}
+[0m15:59:17.443168 [debug] [MainThread]: Flushing usage events
+[0m15:59:18.428647 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m15:59:27.475592 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023A13A01E20>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023A13D4E270>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023A1270A420>]}
+
+
+============================== 15:59:27.482877 | e63ffc94-88d0-45b9-a921-e27cbc264d01 ==============================
+[0m15:59:27.482877 [info ] [MainThread]: Running with dbt=1.11.11
+[0m15:59:27.482877 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'D:\\Github\\clickhouselab_dbt_lab\\dbt', 'indirect_selection': 'eager', 'use_colors': 'True', 'invocation_command': 'dbt docs serve --project-dir D:\\Github\\clickhouselab_dbt_lab\\dbt --profiles-dir D:\\Github\\clickhouselab_dbt_lab\\dbt', 'use_experimental_parser': 'False', 'log_path': 'D:\\Github\\clickhouselab_dbt_lab\\dbt\\logs'}
+[0m15:59:27.735541 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'e63ffc94-88d0-45b9-a921-e27cbc264d01', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023A15224950>]}
+[0m15:59:27.819422 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'e63ffc94-88d0-45b9-a921-e27cbc264d01', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000023A13A01E20>]}
+[0m16:02:49.831707 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F96D6665D0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F97005EBA0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F97061E630>]}
+
+
+============================== 16:02:49.835374 | 37ec9030-7c41-4569-b417-9cfba9ec02d9 ==============================
+[0m16:02:49.835374 [info ] [MainThread]: Running with dbt=1.11.11
+[0m16:02:49.835374 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': 'D:\\Github\\clickhouselab_dbt_lab\\dbt', 'use_colors': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt docs generate --project-dir D:\\Github\\clickhouselab_dbt_lab\\dbt --profiles-dir D:\\Github\\clickhouselab_dbt_lab\\dbt', 'use_experimental_parser': 'False', 'log_path': 'D:\\Github\\clickhouselab_dbt_lab\\dbt\\logs'}
+[0m16:02:50.030772 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': '37ec9030-7c41-4569-b417-9cfba9ec02d9', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F9702115B0>]}
+[0m16:02:50.101265 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': '37ec9030-7c41-4569-b417-9cfba9ec02d9', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F971151790>]}
+[0m16:02:50.103583 [info ] [MainThread]: Registered adapter: clickhouse=1.10.0
+[0m16:02:50.351658 [debug] [MainThread]: checksum: 30a8cc8fdcbf66701b0944d4ccce3fa46dd04b61e5df68b9f16d57b2e0e3f0be, vars: {}, profile: , target: , version: 1.11.11
+[0m16:02:50.495735 [debug] [MainThread]: Partial parsing enabled: 0 files deleted, 0 files added, 0 files changed.
+[0m16:02:50.495735 [debug] [MainThread]: Nothing changed, skipping partial parsing.
+[0m16:02:50.495735 [debug] [MainThread]: Partial parsing enabled, no changes found, skipping parsing
+[0m16:02:50.539153 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': '37ec9030-7c41-4569-b417-9cfba9ec02d9', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F9728E2E40>]}
+[0m16:02:50.552189 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': '37ec9030-7c41-4569-b417-9cfba9ec02d9', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F972CF3EC0>]}
+[0m16:02:50.558217 [info ] [MainThread]: Found 5 models, 7 data tests, 1 source, 523 macros
+[0m16:02:50.558217 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '37ec9030-7c41-4569-b417-9cfba9ec02d9', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F972ABCF80>]}
+[0m16:02:50.558217 [info ] [MainThread]: 
+[0m16:02:50.558217 [info ] [MainThread]: Concurrency: 1 threads (target='dev')
+[0m16:02:50.558217 [info ] [MainThread]: 
+[0m16:02:50.562402 [debug] [MainThread]: Acquiring new clickhouse connection 'master'
+[0m16:02:50.568518 [debug] [ThreadPool]: Acquiring new clickhouse connection 'list__nyc_taxi_dbt'
+[0m16:02:50.582671 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m16:02:51.184645 [debug] [ThreadPool]: dbt_clickhouse adapter: On list__nyc_taxi_dbt: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "nyc_taxi", "target_name": "dev", "connection_name": "list__nyc_taxi_dbt"} */
+with mv_sources as (
+      -- Find all MVs and their target tables (database and name of the MV, plus the SELECT SQL)
+      select
+        name as mv_name,
+        database as mv_database,
+        any(as_select) as mv_sql,
+        any(replaceRegexpOne(create_table_query, '.*TO\\s+`?([^`\\s(]+)`?\\.`?([^`\\s(]+)`?.*', '\\1.\\2')) as target_fqn
+      
+      from system.tables
+      
+      where engine = 'MaterializedView'
+        and create_table_query like '%TO %'
+      group by mv_name, mv_database
+    )
+    select
+      t.name as name,
+      t.database as schema,
+      multiIf(
+        t.engine = 'MaterializedView', 'materialized_view',
+        t.engine = 'View', 'view',
+        t.engine = 'Dictionary', 'dictionary',
+        'table'
+      ) as type,
+      db.engine as db_engine,
+      groupArrayIf(
+        map('schema', mv_sources.mv_database, 'name', mv_sources.mv_name, 'sql', mv_sources.mv_sql),
+        mv_sources.mv_name != ''
+      ) as mvs_pointing_to_it,0 as is_on_cluster
+        from system.tables as t
+      
+        join system.databases as db on t.database = db.name
+        left join mv_sources on mv_sources.target_fqn = concat(t.database, '.', t.name)
+      where schema = 'nyc_taxi_dbt'
+      group by name, schema, type, db_engine
+
+  ...
+[0m16:02:51.338558 [debug] [ThreadPool]: dbt_clickhouse adapter: SQL status: OK in 0.07 seconds
+[0m16:02:51.398553 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': '37ec9030-7c41-4569-b417-9cfba9ec02d9', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F9728E27E0>]}
+[0m16:02:51.401150 [debug] [Thread-1 (]: Began running node model.nyc_taxi.stg_trips
+[0m16:02:51.401150 [debug] [Thread-1 (]: Acquiring new clickhouse connection 'model.nyc_taxi.stg_trips'
+[0m16:02:51.401150 [debug] [Thread-1 (]: Began compiling node model.nyc_taxi.stg_trips
+[0m16:02:51.409850 [debug] [Thread-1 (]: Writing injected SQL for node "model.nyc_taxi.stg_trips"
+[0m16:02:51.410398 [debug] [Thread-1 (]: Began executing node model.nyc_taxi.stg_trips
+[0m16:02:51.411442 [debug] [Thread-1 (]: Finished running node model.nyc_taxi.stg_trips
+[0m16:02:51.412511 [debug] [Thread-1 (]: Began running node model.nyc_taxi.int_trips_enriched
+[0m16:02:51.412511 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.nyc_taxi.stg_trips, now model.nyc_taxi.int_trips_enriched)
+[0m16:02:51.412511 [debug] [Thread-1 (]: Began compiling node model.nyc_taxi.int_trips_enriched
+[0m16:02:51.415512 [debug] [Thread-1 (]: Writing injected SQL for node "model.nyc_taxi.int_trips_enriched"
+[0m16:02:51.416512 [debug] [Thread-1 (]: Began executing node model.nyc_taxi.int_trips_enriched
+[0m16:02:51.416512 [debug] [Thread-1 (]: Finished running node model.nyc_taxi.int_trips_enriched
+[0m16:02:51.417513 [debug] [Thread-1 (]: Began running node test.nyc_taxi.accepted_values_stg_trips_payment_type__CSH__CRE__NOC__DIS.5674219f57
+[0m16:02:51.417513 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.nyc_taxi.int_trips_enriched, now test.nyc_taxi.accepted_values_stg_trips_payment_type__CSH__CRE__NOC__DIS.5674219f57)
+[0m16:02:51.418544 [debug] [Thread-1 (]: Began compiling node test.nyc_taxi.accepted_values_stg_trips_payment_type__CSH__CRE__NOC__DIS.5674219f57
+[0m16:02:51.431741 [debug] [Thread-1 (]: Writing injected SQL for node "test.nyc_taxi.accepted_values_stg_trips_payment_type__CSH__CRE__NOC__DIS.5674219f57"
+[0m16:02:51.432796 [debug] [Thread-1 (]: Began executing node test.nyc_taxi.accepted_values_stg_trips_payment_type__CSH__CRE__NOC__DIS.5674219f57
+[0m16:02:51.432796 [debug] [Thread-1 (]: Finished running node test.nyc_taxi.accepted_values_stg_trips_payment_type__CSH__CRE__NOC__DIS.5674219f57
+[0m16:02:51.433918 [debug] [Thread-1 (]: Began running node test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2
+[0m16:02:51.434513 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.nyc_taxi.accepted_values_stg_trips_payment_type__CSH__CRE__NOC__DIS.5674219f57, now test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2)
+[0m16:02:51.434513 [debug] [Thread-1 (]: Began compiling node test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2
+[0m16:02:51.440770 [debug] [Thread-1 (]: Writing injected SQL for node "test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2"
+[0m16:02:51.440770 [debug] [Thread-1 (]: Began executing node test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2
+[0m16:02:51.440770 [debug] [Thread-1 (]: Finished running node test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2
+[0m16:02:51.440770 [debug] [Thread-1 (]: Began running node model.nyc_taxi.fct_trips
+[0m16:02:51.440770 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.nyc_taxi.not_null_stg_trips_trip_id.159f524fc2, now model.nyc_taxi.fct_trips)
+[0m16:02:51.440770 [debug] [Thread-1 (]: Began compiling node model.nyc_taxi.fct_trips
+[0m16:02:51.440770 [debug] [Thread-1 (]: Writing injected SQL for node "model.nyc_taxi.fct_trips"
+[0m16:02:51.440770 [debug] [Thread-1 (]: Began executing node model.nyc_taxi.fct_trips
+[0m16:02:51.440770 [debug] [Thread-1 (]: Finished running node model.nyc_taxi.fct_trips
+[0m16:02:51.440770 [debug] [Thread-1 (]: Began running node test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57
+[0m16:02:51.440770 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.nyc_taxi.fct_trips, now test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57)
+[0m16:02:51.440770 [debug] [Thread-1 (]: Began compiling node test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57
+[0m16:02:51.455745 [debug] [Thread-1 (]: Writing injected SQL for node "test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57"
+[0m16:02:51.455745 [debug] [Thread-1 (]: Began executing node test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57
+[0m16:02:51.455745 [debug] [Thread-1 (]: Finished running node test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57
+[0m16:02:51.457862 [debug] [Thread-1 (]: Began running node model.nyc_taxi.agg_hourly_demand
+[0m16:02:51.457862 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.nyc_taxi.not_null_int_trips_enriched_trip_id.815fb7ac57, now model.nyc_taxi.agg_hourly_demand)
+[0m16:02:51.457862 [debug] [Thread-1 (]: Began compiling node model.nyc_taxi.agg_hourly_demand
+[0m16:02:51.459519 [debug] [Thread-1 (]: Writing injected SQL for node "model.nyc_taxi.agg_hourly_demand"
+[0m16:02:51.461563 [debug] [Thread-1 (]: Began executing node model.nyc_taxi.agg_hourly_demand
+[0m16:02:51.461563 [debug] [Thread-1 (]: Finished running node model.nyc_taxi.agg_hourly_demand
+[0m16:02:51.461563 [debug] [Thread-1 (]: Began running node model.nyc_taxi.dim_payment_type
+[0m16:02:51.461563 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.nyc_taxi.agg_hourly_demand, now model.nyc_taxi.dim_payment_type)
+[0m16:02:51.461563 [debug] [Thread-1 (]: Began compiling node model.nyc_taxi.dim_payment_type
+[0m16:02:51.461563 [debug] [Thread-1 (]: Writing injected SQL for node "model.nyc_taxi.dim_payment_type"
+[0m16:02:51.461563 [debug] [Thread-1 (]: Began executing node model.nyc_taxi.dim_payment_type
+[0m16:02:51.461563 [debug] [Thread-1 (]: Finished running node model.nyc_taxi.dim_payment_type
+[0m16:02:51.468031 [debug] [Thread-1 (]: Began running node test.nyc_taxi.accepted_values_fct_trips_payment_type__CSH__CRE__NOC__DIS.5cb7067779
+[0m16:02:51.468545 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.nyc_taxi.dim_payment_type, now test.nyc_taxi.accepted_values_fct_trips_payment_type__CSH__CRE__NOC__DIS.5cb7067779)
+[0m16:02:51.468545 [debug] [Thread-1 (]: Began compiling node test.nyc_taxi.accepted_values_fct_trips_payment_type__CSH__CRE__NOC__DIS.5cb7067779
+[0m16:02:51.471849 [debug] [Thread-1 (]: Writing injected SQL for node "test.nyc_taxi.accepted_values_fct_trips_payment_type__CSH__CRE__NOC__DIS.5cb7067779"
+[0m16:02:51.471849 [debug] [Thread-1 (]: Began executing node test.nyc_taxi.accepted_values_fct_trips_payment_type__CSH__CRE__NOC__DIS.5cb7067779
+[0m16:02:51.471849 [debug] [Thread-1 (]: Finished running node test.nyc_taxi.accepted_values_fct_trips_payment_type__CSH__CRE__NOC__DIS.5cb7067779
+[0m16:02:51.471849 [debug] [Thread-1 (]: Began running node test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d
+[0m16:02:51.471849 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.nyc_taxi.accepted_values_fct_trips_payment_type__CSH__CRE__NOC__DIS.5cb7067779, now test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d)
+[0m16:02:51.471849 [debug] [Thread-1 (]: Began compiling node test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d
+[0m16:02:51.480100 [debug] [Thread-1 (]: Writing injected SQL for node "test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d"
+[0m16:02:51.480100 [debug] [Thread-1 (]: Began executing node test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d
+[0m16:02:51.481497 [debug] [Thread-1 (]: Finished running node test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d
+[0m16:02:51.481497 [debug] [Thread-1 (]: Began running node test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CSH__CRE__NOC__DIS.b60005ec38
+[0m16:02:51.482002 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.nyc_taxi.not_null_fct_trips_trip_id.df65bf8c1d, now test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CSH__CRE__NOC__DIS.b60005ec38)
+[0m16:02:51.482002 [debug] [Thread-1 (]: Began compiling node test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CSH__CRE__NOC__DIS.b60005ec38
+[0m16:02:51.486515 [debug] [Thread-1 (]: Writing injected SQL for node "test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CSH__CRE__NOC__DIS.b60005ec38"
+[0m16:02:51.487105 [debug] [Thread-1 (]: Began executing node test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CSH__CRE__NOC__DIS.b60005ec38
+[0m16:02:51.487105 [debug] [Thread-1 (]: Finished running node test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CSH__CRE__NOC__DIS.b60005ec38
+[0m16:02:51.487105 [debug] [Thread-1 (]: Began running node test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626
+[0m16:02:51.487105 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly test.nyc_taxi.accepted_values_dim_payment_type_payment_type__CSH__CRE__NOC__DIS.b60005ec38, now test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626)
+[0m16:02:51.487105 [debug] [Thread-1 (]: Began compiling node test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626
+[0m16:02:51.493460 [debug] [Thread-1 (]: Writing injected SQL for node "test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626"
+[0m16:02:51.493460 [debug] [Thread-1 (]: Began executing node test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626
+[0m16:02:51.494994 [debug] [Thread-1 (]: Finished running node test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626
+[0m16:02:51.494994 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m16:02:51.494994 [debug] [MainThread]: Connection 'list__nyc_taxi_dbt' was left open.
+[0m16:02:51.496349 [debug] [MainThread]: On list__nyc_taxi_dbt: Close
+[0m16:02:51.496349 [debug] [MainThread]: Connection 'test.nyc_taxi.not_null_dim_payment_type_payment_type.fc8226f626' was properly closed.
+[0m16:02:51.498354 [debug] [MainThread]: Command end result
+[0m16:02:51.703095 [debug] [MainThread]: Wrote artifact WritableManifest to D:\Github\clickhouselab_dbt_lab\dbt\target\manifest.json
+[0m16:02:51.707127 [debug] [MainThread]: Wrote artifact SemanticManifest to D:\Github\clickhouselab_dbt_lab\dbt\target\semantic_manifest.json
+[0m16:02:51.718063 [debug] [MainThread]: Wrote artifact RunExecutionResult to D:\Github\clickhouselab_dbt_lab\dbt\target\run_results.json
+[0m16:02:51.722185 [debug] [MainThread]: Acquiring new clickhouse connection 'generate_catalog'
+[0m16:02:51.723707 [info ] [MainThread]: Building catalog
+[0m16:02:51.734581 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m16:02:52.269263 [debug] [MainThread]: dbt_clickhouse adapter: On generate_catalog: /* {"app": "dbt", "dbt_version": "1.11.11", "profile_name": "nyc_taxi", "target_name": "dev", "connection_name": "generate_catalog"} */
+select
+      '' as table_database,
+      columns.database as table_schema,
+      columns.table as table_name,
+      if(tables.engine not in ('MaterializedView', 'View'), 'table', 'view') as table_type,
+      nullIf(tables.comment, '') as table_comment,
+      columns.name as column_name,
+      columns.position as column_index,
+      columns.type as column_type,
+      nullIf(columns.comment, '') as column_comment,
+      null as table_owner
+    from system.columns as columns
+    join system.tables as tables on tables.database = columns.database and tables.name = columns.table
+    where database != 'system' and
+    (columns.database = 'nyc_taxi_dbt' or columns.database = 'nyc_taxi')
+    order by columns.database, columns.table, columns.position...
+[0m16:02:52.330480 [debug] [MainThread]: dbt_clickhouse adapter: SQL status: OK in 0.06 seconds
+[0m16:02:52.348869 [debug] [MainThread]: Wrote artifact CatalogArtifact to D:\Github\clickhouselab_dbt_lab\dbt\target\catalog.json
+[0m16:02:52.385747 [debug] [MainThread]: Wrote artifact WritableManifest to D:\Github\clickhouselab_dbt_lab\dbt\target\manifest.json
+[0m16:02:52.385747 [debug] [MainThread]: Wrote artifact SemanticManifest to D:\Github\clickhouselab_dbt_lab\dbt\target\semantic_manifest.json
+[0m16:02:52.385747 [info ] [MainThread]: Catalog written to D:\Github\clickhouselab_dbt_lab\dbt\target\catalog.json
+[0m16:02:52.385747 [debug] [MainThread]: Command `dbt docs generate` succeeded at 16:02:52.385747 after 2.75 seconds
+[0m16:02:52.385747 [debug] [MainThread]: Connection 'generate_catalog' was left open.
+[0m16:02:52.385747 [debug] [MainThread]: On generate_catalog: Close
+[0m16:02:52.385747 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F971211A30>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F970ABACF0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001F9725C3E30>]}
+[0m16:02:52.385747 [debug] [MainThread]: Flushing usage events
+[0m16:02:53.339113 [debug] [MainThread]: An error was encountered while trying to flush usage events

@@ -1,0 +1,99 @@
+version: 2
+
+models:
+  - name: stg_trips
+    description: "Staging model — explicit column selection from nyc_taxi.trips with no transformations"
+    columns:
+      - name: trip_id
+        description: "Unique trip identifier"
+        tests:
+          - not_null
+      - name: pickup_datetime
+        description: "Pickup timestamp"
+      - name: dropoff_datetime
+        description: "Dropoff timestamp"
+      - name: pickup_longitude
+        description: "Pickup longitude"
+      - name: pickup_latitude
+        description: "Pickup latitude"
+      - name: dropoff_longitude
+        description: "Dropoff longitude"
+      - name: dropoff_latitude
+        description: "Dropoff latitude"
+      - name: passenger_count
+        description: "Number of passengers"
+      - name: trip_distance
+        description: "Trip distance in miles"
+      - name: fare_amount
+        description: "Metered fare in USD"
+      - name: tip_amount
+        description: "Tip paid in USD"
+      - name: total_amount
+        description: "Total charged in USD"
+      - name: payment_type
+        description: "Payment method code"
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['CSH', 'CRE', 'NOC', 'DIS']
+      - name: pickup_ntaname
+        description: "Pickup neighborhood name"
+      - name: dropoff_ntaname
+        description: "Dropoff neighborhood name"
+
+  - name: int_trips_enriched
+    description: "Intermediate model — adds duration_minutes, speed_mph, tip_pct, and time_of_day to staging"
+    columns:
+      - name: trip_id
+        description: "Unique trip identifier"
+        tests:
+          - not_null
+      - name: duration_minutes
+        description: "Trip duration in minutes computed via dateDiff('minute', pickup_datetime, dropoff_datetime)"
+      - name: speed_mph
+        description: "Average speed in miles per hour (trip_distance / duration in hours)"
+      - name: tip_pct
+        description: "Tip as a percentage of fare_amount; 0 when fare_amount is zero"
+      - name: time_of_day
+        description: "Bucket based on pickup hour: morning (6–11), afternoon (12–16), evening (17–20), night (21–5)"
+
+  - name: fct_trips
+    description: "Fact table — all enriched trip columns, materialized as a ClickHouse MergeTree table"
+    columns:
+      - name: trip_id
+        description: "Unique trip identifier"
+        tests:
+          - not_null
+      - name: payment_type
+        description: "Payment method code"
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['CSH', 'CRE', 'NOC', 'DIS']
+
+  - name: agg_hourly_demand
+    description: "Hourly demand — trip count and average fare aggregated by hour of day (0–23), materialized as a ClickHouse materialized view"
+    columns:
+      - name: hour_of_day
+        description: "Hour extracted from pickup_datetime (0–23)"
+      - name: trip_count
+        description: "Number of trips departing in that hour"
+      - name: avg_fare
+        description: "Average fare_amount for trips in that hour"
+
+  - name: dim_payment_type
+    description: "Payment type dimension — trip counts and fare/tip averages grouped by payment_type"
+    columns:
+      - name: payment_type
+        description: "Payment method code"
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['CSH', 'CRE', 'NOC', 'DIS']
+      - name: total_trips
+        description: "Total number of trips for this payment type"
+      - name: avg_fare
+        description: "Average fare for this payment type"
+      - name: avg_tip
+        description: "Average tip for this payment type"
